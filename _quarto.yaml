@@ -12,22 +12,22 @@ website:
   navbar:
     left:
       - text: "Home"
-        href: index.qmd
+        href: home.qmd
 
       - text: "About"
-        href: about/index.qmd
+        href: about/about.qmd
 
       - text: "Resume"
-        href: resume/index.qmd
+        href: resume/resume.qmd
 
       - text: "Projects"
-        href:  projects/index.qmd
+        href:  projects/projects.qmd
 
       - text: "Books"
-        href: books/index.qmd
+        href: books/books.qmd
 
       - text: "Yaps"
-        href: yaps/index.qmd
+        href: yaps/yaps.qmd
 
 format:
   html:
