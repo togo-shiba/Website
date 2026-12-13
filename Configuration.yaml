@@ -1,0 +1,39 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Life of a Gavin"
+  description: "DS Journey + Yaps"
+
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+
+      - text: "About"
+        href: about/index.qmd
+
+      - text: "Resume"
+        href: resume/index.qmd
+
+      - text: "Projects"
+        href:  projects/index.qmd
+
+      - text: "Books"
+        href: books/index.qmd
+
+      - text: "Yaps"
+        href: yaps/index.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+    css: styles.css
+    toc: false
+    smooth-scroll: true
+    page-layout: full
+
+execute:
+  freeze: auto
