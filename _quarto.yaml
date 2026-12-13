@@ -1,10 +1,13 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - CNAME
 
 website:
   title: "Life of a Gavin"
   description: "DS Journey + Yaps"
+  
 
   navbar:
     left:
