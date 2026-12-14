@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://gavin-lee.com/yaps/yaps.html</loc>
-    <lastmod>2026-12-13T20:53:52.974Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/books.html</loc>
-    <lastmod>2026-12-13T06:08:28.427Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/resume/resume.html</loc>
+    <loc>https://gavin-lee.com/photos/photos.html</loc>
     <lastmod>2026-12-13T06:08:28.428Z</lastmod>
   </url>
   <url>
-    <loc>https://gavin-lee.com/projects/projects.html</loc>
-    <lastmod>2026-12-13T06:08:28.428Z</lastmod>
+    <loc>https://gavin-lee.com/index.html</loc>
+    <lastmod>2026-12-13T21:30:56.573Z</lastmod>
   </url>
   <url>
     <loc>https://gavin-lee.com/about/about.html</loc>
     <lastmod>2026-12-13T21:04:39.037Z</lastmod>
   </url>
   <url>
-    <loc>https://gavin-lee.com/index.html</loc>
-    <lastmod>2026-12-13T21:30:56.573Z</lastmod>
+    <loc>https://gavin-lee.com/projects/projects.html</loc>
+    <lastmod>2026-12-13T06:08:28.428Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/books.html</loc>
+    <lastmod>2026-12-13T06:08:28.427Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/yaps/yaps.html</loc>
+    <lastmod>2026-12-13T20:53:52.974Z</lastmod>
   </url>
 </urlset>
