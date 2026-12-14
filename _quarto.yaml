@@ -12,13 +12,13 @@ website:
   navbar:
     left:
       - text: "Home"
-        href: home.qmd
+        href: index.qmd
 
       - text: "About"
         href: about/about.qmd
 
-      - text: "Resume"
-        href: resume/resume.qmd
+      - text: "Photos"
+        href: photos/photos.qmd
 
       - text: "Projects"
         href:  projects/projects.qmd
