@@ -1,0 +1,8 @@
+
+---
+title: "Photos"
+---
+
+<div id="photo-gallery"></div>
+
+<script src="/scripts/photos.js"></script>

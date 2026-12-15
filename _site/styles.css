@@ -1,0 +1,175 @@
+
+/* =========================================
+   PHOTO GALLERY
+========================================= */
+
+/* Year section */
+
+.photo-year {
+  margin-bottom: 3rem;
+}
+
+.photo-year h2 {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+
+/* Pinterest-style masonry layout */
+
+.photo-grid {
+  columns: 4;
+  column-gap: 16px;
+  width: 100%;
+}
+
+.photo-item {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 16px;
+  break-inside: avoid;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Subtle hover effect */
+
+.photo-item img:hover {
+  transform: scale(1.025);
+  opacity: 0.92;
+}
+
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+/* Medium screens */
+
+@media (max-width: 992px) {
+  .photo-grid {
+    columns: 3;
+  }
+}
+
+/* Tablets */
+
+@media (max-width: 768px) {
+  .photo-grid {
+    columns: 2;
+    column-gap: 12px;
+  }
+
+  .photo-item {
+    margin-bottom: 12px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .photo-grid {
+    columns: 2;
+    column-gap: 8px;
+  }
+
+  .photo-item {
+    margin-bottom: 8px;
+  }
+}
+
+
+/* =========================================
+   LOADING AND ERROR STATES
+========================================= */
+
+.gallery-loading,
+.gallery-error {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--bs-secondary-color);
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.photo-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.92);
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 3rem;
+}
+
+.photo-lightbox.active {
+  display: flex;
+}
+
+.lightbox-image {
+  display: block;
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+
+  border: none;
+  background: transparent;
+  color: white;
+
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: opacity 0.2s ease;
+}
+
+.lightbox-close:hover {
+  opacity: 0.65;
+}
+
+
+/* =========================================
+   LIGHTBOX MOBILE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 600px) {
+  .photo-lightbox {
+    padding: 1rem;
+  }
+
+  .lightbox-image {
+    max-width: 100%;
+    max-height: 85vh;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 18px;
+  }
+}
