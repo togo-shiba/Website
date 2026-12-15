@@ -26,6 +26,9 @@ website:
       - text: "Books"
         href: books/books.qmd
 
+      - text: "DS/ML/Stats"
+        href: technical/technical.qmd
+
       - text: "Yaps"
         href: yaps/yaps.qmd
 
