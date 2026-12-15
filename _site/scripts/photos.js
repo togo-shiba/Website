@@ -1,7 +1,7 @@
 
 const API_URL = "https://photo-gallery.dsadventures26.workers.dev/";
 const PAGE_SIZE = 100;
-const PREVIEW_COUNT = 18;
+const PREVIEW_COUNT = 15;
 
 let allPhotos = null;
 const yearCache = new Map();
