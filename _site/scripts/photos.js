@@ -1,174 +1,70 @@
 
-const API_URL = "https://photo-gallery.dsadventures26.workers.dev/";
-const PAGE_SIZE = 100;
+// FULL YEAR GALLERY
+async function renderYearGallery(gallery, year) {
+  const photos = await getPhotosForYear(year);
 
-// Main gallery initialization
-document.addEventListener("DOMContentLoaded", () => {
-  const gallery = document.getElementById("photo-gallery");
-
-  // Only run on pages containing the photo gallery
-  if (!gallery) return;
-
-  loadGallery(gallery);
-});
-
-// Retrieve all photos from the Worker API
-async function fetchAllPhotos() {
-  let photos = [];
-  let cursor = null;
-  let hasMore = true;
-
-  while (hasMore) {
-    const url = new URL(API_URL);
-
-    url.searchParams.set("limit", PAGE_SIZE);
-
-    if (cursor) {
-      url.searchParams.set("cursor", cursor);
-    }
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error(`API request failed: ${response.status}`);
-    }
-
-    const data = await response.json();
-
-    if (!data.success) {
-      throw new Error(data.error || "Unable to retrieve photos");
-    }
-
-    photos = photos.concat(data.files || []);
-
-    cursor = data.nextCursor;
-    hasMore = data.hasMore;
+  if (photos.length === 0) {
+    gallery.innerHTML = "<p>No photos found for this year.</p>";
+    return;
   }
 
-  return photos;
-}
+  gallery.replaceChildren();
 
-// Group photos into year collections
-function groupPhotosByYear(photos) {
-  return photos.reduce((groups, photo) => {
-    const year = photo.year || "Other";
+  const section = document.createElement("section");
+  section.className = "photo-year";
 
-    if (!groups[year]) {
-      groups[year] = [];
-    }
+  const backLink = document.createElement("a");
+  backLink.href = window.location.pathname;
+  backLink.className = "photo-back-link";
+  backLink.textContent = "← All years";
 
-    groups[year].push(photo);
+  backLink.addEventListener("click", event => {
+    event.preventDefault();
+    navigateToOverview();
+  });
 
-    return groups;
-  }, {});
-}
+  const heading = document.createElement("h1");
+  heading.textContent = year;
 
-// Create the gallery
-async function loadGallery(gallery) {
-  gallery.innerHTML = '<p class="gallery-loading">Loading photos...</p>';
+  const count = document.createElement("p");
+  count.className = "photo-count";
+  count.textContent = `${photos.length} photos`;
 
-  try {
-    const photos = await fetchAllPhotos();
+  const grid = document.createElement("div");
+  grid.className = "photo-grid";
 
-    if (photos.length === 0) {
-      gallery.innerHTML = "<p>No photos found.</p>";
-      return;
-    }
+  // Determine the number of columns for this screen.
+  const columnCount = window.innerWidth <= 768
+    ? 2
+    : window.innerWidth <= 992
+      ? 3
+      : 4;
 
-    const groupedPhotos = groupPhotosByYear(photos);
+  const columns = [];
 
-    gallery.innerHTML = "";
+  for (let i = 0; i < columnCount; i++) {
+    const column = document.createElement("div");
+    column.className = "photo-column";
+    columns.push(column);
+    grid.appendChild(column);
+  }
 
-    // Display newest years first
-    const years = Object.keys(groupedPhotos).sort(
-      (a, b) => b.localeCompare(a)
+  // Distribute photos evenly across columns.
+  photos.forEach(photo => {
+    const shortestColumn = columns.reduce(
+      (shortest, column) =>
+        column.children.length < shortest.children.length
+          ? column
+          : shortest
     );
 
-    years.forEach((year) => {
-      const section = document.createElement("section");
-      section.className = "photo-year";
+    shortestColumn.appendChild(createPhoto(photo));
+  });
 
-      const heading = document.createElement("h2");
-      heading.textContent = year;
+  section.appendChild(backLink);
+  section.appendChild(heading);
+  section.appendChild(count);
+  section.appendChild(grid);
 
-      const grid = document.createElement("div");
-      grid.className = "photo-grid";
-
-      groupedPhotos[year].forEach((photo) => {
-        const item = document.createElement("div");
-        item.className = "photo-item";
-
-        const img = document.createElement("img");
-
-        img.src = photo.url;
-        img.alt = photo.name || "Gallery photo";
-        img.loading = "lazy";
-        img.decoding = "async";
-
-        // Preserve original proportions
-        img.style.width = "100%";
-        img.style.height = "auto";
-
-        img.addEventListener("click", () => {
-          openLightbox(photo.url, img.alt);
-        });
-
-        item.appendChild(img);
-        grid.appendChild(item);
-      });
-
-      section.appendChild(heading);
-      section.appendChild(grid);
-      gallery.appendChild(section);
-    });
-
-  } catch (error) {
-    console.error("Photo gallery error:", error);
-
-    gallery.innerHTML = `
-      <p class="gallery-error">
-        Unable to load photos. Please try again later.
-      </p>
-    `;
-  }
-}
-
-// Lightbox functionality
-function openLightbox(imageUrl, altText) {
-  let lightbox = document.getElementById("photo-lightbox");
-
-  if (!lightbox) {
-    lightbox = document.createElement("div");
-    lightbox.id = "photo-lightbox";
-    lightbox.className = "photo-lightbox";
-
-    lightbox.innerHTML = `
-      <button class="lightbox-close" aria-label="Close">&times;</button>
-      <img class="lightbox-image" alt="">
-    `;
-
-    document.body.appendChild(lightbox);
-
-    lightbox.addEventListener("click", (event) => {
-      if (
-        event.target === lightbox ||
-        event.target.classList.contains("lightbox-close")
-      ) {
-        lightbox.classList.remove("active");
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        lightbox.classList.remove("active");
-      }
-    });
-  }
-
-  const image = lightbox.querySelector(".lightbox-image");
-
-  image.src = imageUrl;
-  image.alt = altText;
-
-  lightbox.classList.add("active");
+  gallery.appendChild(section);
 }
