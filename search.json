@@ -1,10 +1,10 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
+    "objectID": "yaps/yaps.html",
+    "href": "yaps/yaps.html",
     "title": "Life of a Gavin",
     "section": "",
-    "text": "Hello!!!! This is Gavin, I wonder how this is going to turn out, but this could be fun. So, let’s see how this goes.\nThis is my way to keep myself accountable to my goals, but also write down my learnings. Realistically, I don’t imagine anyone will go to my site, but this is more for myself so I’m excited about building it out.\nRight now the components I’m thinking of is something like this.\nAbout - About your boy Books - Books I’ve read, my thoughts, the main takeaways, the applications, etc. Projects - Kind of push myself to commit to building + trying new things Resume - Maybe I’ll use this for recuriting one day, if I do, I’ll probably change it lol (it’ll probably remain empty for now) Finances - Something w/ my personal portfolio, maybe password protected or smth + interactive, I think that could be cool Yaps - Just random thoughts life (never too personal hopefully), finances, etc."
+    "text": "For rendering purposes"
   },
   {
     "objectID": "about/about.html",
@@ -14,10 +14,10 @@
     "text": "For rendering purposes, testing out if my changes were committed well"
   },
   {
-    "objectID": "yaps/yaps.html",
-    "href": "yaps/yaps.html",
+    "objectID": "index.html",
+    "href": "index.html",
     "title": "Life of a Gavin",
     "section": "",
-    "text": "For rendering purposes"
+    "text": "Hello!!!! This is Gavin, I wonder how this is going to turn out, but this could be fun. So, let’s see how this goes.\nThis is my way to keep myself accountable to my goals, but also write down my learnings. Realistically, I don’t imagine anyone will go to my site, but this is more for myself so I’m excited about building it out.\nRight now the components I’m thinking of is something like this..\nPhotos - pinterest type design, ideally I want to add photos of friends/families/fun moments too, but for now while I’m setting up, it’s just scenic and food\nBooks - Mmmm a star system review, synthesis of takeaways that I wrote (about section), thoughts, and applications, picture of the book maybe as well or different font size?\nDS/ML/Stats - A lot, if not everything inside is kind of connected, I want to create notes for myself about it.\nYaps - random short entries about any topic I feel like"
   }
 ]
