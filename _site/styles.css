@@ -1,9 +1,9 @@
 
 /* =========================================
-   PHOTO GALLERY
+   PHOTO MASONRY GALLERY
 ========================================= */
 
-.photo-grid {
+.photo-masonry {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
@@ -18,7 +18,7 @@
   min-width: 0;
 }
 
-.photo-grid .photo-item {
+.photo-item {
   display: block;
   width: 100%;
   margin: 0;
@@ -26,7 +26,7 @@
   border-radius: 6px;
 }
 
-.photo-grid .photo-item img {
+.photo-item img {
   display: block;
   width: 100%;
   height: auto;
@@ -34,14 +34,14 @@
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.photo-grid .photo-item img:hover {
+.photo-item img:hover {
   transform: scale(1.025);
   opacity: 0.9;
 }
 
 
 /* =========================================
-   PHOTO YEAR OVERVIEW
+   YEAR OVERVIEW
 ========================================= */
 
 .photo-year-preview {
@@ -57,30 +57,6 @@
   color: inherit;
 }
 
-.photo-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.photo-preview-grid .photo-item {
-  overflow: hidden;
-  border-radius: 6px;
-}
-
-.photo-preview-grid .photo-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  cursor: zoom-in;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.photo-preview-grid .photo-item img:hover {
-  transform: scale(1.025);
-  opacity: 0.9;
-}
-
 .photo-view-all {
   display: inline-block;
   margin-top: 14px;
@@ -89,8 +65,12 @@
 
 
 /* =========================================
-   PHOTO YEAR PAGE
+   FULL YEAR GALLERY
 ========================================= */
+
+.photo-year {
+  width: 100%;
+}
 
 .photo-back-link {
   display: inline-block;
@@ -159,32 +139,28 @@
    RESPONSIVE LAYOUT
 ========================================= */
 
-/* Smaller desktops and tablets */
+/* Smaller desktops and laptops */
 @media (max-width: 1200px) {
-  .photo-grid {
+  .photo-masonry {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
+/* Tablets */
 @media (max-width: 992px) {
-  .photo-grid {
+  .photo-masonry {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 /* Mobile */
 @media (max-width: 768px) {
-  .photo-grid {
+  .photo-masonry {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .photo-column {
-    gap: 8px;
-  }
-
-  .photo-preview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
