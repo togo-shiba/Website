@@ -1,10 +1,12 @@
 
-/* Pinterest-style masonry */
+/* =========================================
+   PHOTO GALLERY
+========================================= */
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
   width: 100%;
   align-items: start;
 }
@@ -12,7 +14,7 @@
 .photo-column {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -21,7 +23,7 @@
   width: 100%;
   margin: 0;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .photo-grid .photo-item img {
@@ -37,31 +39,156 @@
   opacity: 0.9;
 }
 
-/* Responsive columns */
+
+/* =========================================
+   PHOTO YEAR OVERVIEW
+========================================= */
+
+.photo-year-preview {
+  margin-bottom: 40px;
+}
+
+.photo-year-preview h2 {
+  margin-bottom: 16px;
+}
+
+.photo-year-preview h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.photo-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.photo-preview-grid .photo-item {
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.photo-preview-grid .photo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.photo-preview-grid .photo-item img:hover {
+  transform: scale(1.025);
+  opacity: 0.9;
+}
+
+.photo-view-all {
+  display: inline-block;
+  margin-top: 14px;
+  text-decoration: none;
+}
+
+
+/* =========================================
+   PHOTO YEAR PAGE
+========================================= */
+
+.photo-back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.photo-count {
+  margin-top: -8px;
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.photo-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.photo-lightbox.active {
+  display: flex;
+}
+
+.photo-lightbox .lightbox-image {
+  max-width: 95vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   LOADING AND ERROR MESSAGES
+========================================= */
+
+.gallery-loading,
+.gallery-error {
+  text-align: center;
+  padding: 40px 0;
+}
+
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+/* Smaller desktops and tablets */
+@media (max-width: 1200px) {
+  .photo-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 992px) {
   .photo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
+/* Mobile */
 @media (max-width: 768px) {
   .photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .photo-column {
-    gap: 12px;
-  }
-}
-
-@media (max-width: 480px) {
-  .photo-grid {
     gap: 8px;
   }
 
   .photo-column {
     gap: 8px;
+  }
+
+  .photo-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .photo-lightbox {
+    padding: 12px;
   }
 }

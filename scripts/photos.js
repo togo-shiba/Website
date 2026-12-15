@@ -311,11 +311,15 @@ async function renderYearGallery(gallery, year) {
   const grid = document.createElement("div");
   grid.className = "photo-grid";
 
+  // Six columns on desktop, four on smaller screens,
+  // and two on mobile.
   const columnCount = window.innerWidth <= 768
     ? 2
     : window.innerWidth <= 992
-      ? 3
-      : 4;
+      ? 4
+      : window.innerWidth <= 1200
+        ? 5
+        : 6;
 
   const columns = [];
   const columnHeights = [];
