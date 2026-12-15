@@ -1,22 +1,36 @@
 
 const API_URL = "https://photo-gallery.dsadventures26.workers.dev/";
 const PAGE_SIZE = 100;
-const PREVIEW_COUNT = 10;
+const PREVIEW_COUNT = 18;
 
 let allPhotos = null;
 const yearCache = new Map();
 
-document.addEventListener("DOMContentLoaded", () => {
+
+// =========================================
+// INITIALIZE PHOTO GALLERY
+// =========================================
+
+function initializePhotoGallery() {
   const gallery = document.getElementById("photo-gallery");
 
-  if (!gallery) return;
+  if (!gallery) {
+    console.error("Photo gallery element not found.");
+    return;
+  }
 
   loadGallery(gallery);
 
   window.addEventListener("popstate", () => {
     loadGallery(gallery);
   });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializePhotoGallery);
+} else {
+  initializePhotoGallery();
+}
 
 
 // =========================================
@@ -118,7 +132,8 @@ function createPhoto(photo) {
 
   img.src = photo.url;
   img.alt = photo.name || "Gallery photo";
-  img.loading = "lazy";
+
+  img.loading = "eager";
   img.decoding = "async";
 
   img.addEventListener("click", () => {
@@ -132,33 +147,100 @@ function createPhoto(photo) {
 
 
 // =========================================
-// LOAD IMAGE DIMENSIONS
+// WAIT FOR IMAGE DIMENSIONS
 // =========================================
 
-function getImageDimensions(photo) {
+function getImageRatio(img) {
   return new Promise(resolve => {
-    const img = new Image();
-
-    img.onload = () => {
-      const ratio = img.naturalHeight / img.naturalWidth;
-
-      resolve({
-        photo,
-        ratio: Number.isFinite(ratio) && ratio > 0
-          ? ratio
-          : 1
-      });
+    const finish = () => {
+      if (img.naturalWidth && img.naturalHeight) {
+        resolve({
+          loaded: true,
+          ratio: img.naturalHeight / img.naturalWidth
+        });
+      } else {
+        resolve({
+          loaded: false,
+          ratio: 1
+        });
+      }
     };
 
-    img.onerror = () => {
-      resolve({
-        photo,
-        ratio: 1
-      });
-    };
+    if (img.complete) {
+      finish();
+      return;
+    }
 
-    img.src = photo.url;
+    img.addEventListener("load", finish, { once: true });
+    img.addEventListener("error", finish, { once: true });
   });
+}
+
+
+// =========================================
+// DETERMINE COLUMN COUNT
+// =========================================
+
+function getColumnCount() {
+  if (window.innerWidth <= 768) return 2;
+  if (window.innerWidth <= 992) return 4;
+  if (window.innerWidth <= 1200) return 5;
+
+  return 6;
+}
+
+
+// =========================================
+// INTELLIGENT MASONRY LAYOUT
+// =========================================
+
+async function populateMasonryGrid(container, photos) {
+  const grid = document.createElement("div");
+  grid.className = "photo-masonry";
+
+  const columnCount = getColumnCount();
+
+  const columns = [];
+  const columnHeights = [];
+
+  // Create the columns.
+  for (let i = 0; i < columnCount; i++) {
+    const column = document.createElement("div");
+
+    column.className = "photo-column";
+
+    columns.push(column);
+    columnHeights.push(0);
+
+    grid.appendChild(column);
+  }
+
+  // Add the grid to the page.
+  container.appendChild(grid);
+
+  // Load each image and place it in the shortest column.
+  const imageTasks = photos.map(async photo => {
+    const item = createPhoto(photo);
+    const img = item.querySelector("img");
+
+    const result = await getImageRatio(img);
+
+    // Skip images that failed to load.
+    if (!result.loaded) return;
+
+    // Find the column with the least accumulated height.
+    const shortestIndex = columnHeights.indexOf(
+      Math.min(...columnHeights)
+    );
+
+    // Add the image to that column.
+    columns[shortestIndex].appendChild(item);
+
+    // Track its relative height.
+    columnHeights[shortestIndex] += result.ratio;
+  });
+
+  await Promise.all(imageTasks);
 }
 
 
@@ -205,6 +287,7 @@ async function renderYearOverview(gallery) {
     return;
   }
 
+  // Group photos by year automatically.
   const groupedPhotos = allPhotos.reduce((groups, photo) => {
     const year = String(photo.year || "Other");
 
@@ -223,12 +306,12 @@ async function renderYearOverview(gallery) {
 
   gallery.replaceChildren();
 
-  years.forEach(year => {
+  // Create a section for every year.
+  for (const year of years) {
     const section = document.createElement("section");
     section.className = "photo-year-preview";
 
     const heading = document.createElement("h2");
-
     const link = document.createElement("a");
 
     link.href = `?year=${encodeURIComponent(year)}`;
@@ -241,17 +324,13 @@ async function renderYearOverview(gallery) {
 
     heading.appendChild(link);
 
-    const grid = document.createElement("div");
-    grid.className = "photo-preview-grid";
-
     const previewPhotos = getRandomPhotos(
       groupedPhotos[year],
       PREVIEW_COUNT
     );
 
-    previewPhotos.forEach(photo => {
-      grid.appendChild(createPhoto(photo));
-    });
+    // Create the masonry preview.
+    await populateMasonryGrid(section, previewPhotos);
 
     const viewAll = document.createElement("a");
 
@@ -264,17 +343,16 @@ async function renderYearOverview(gallery) {
       navigateToYear(year);
     });
 
-    section.appendChild(heading);
-    section.appendChild(grid);
+    section.insertBefore(heading, section.firstChild);
     section.appendChild(viewAll);
 
     gallery.appendChild(section);
-  });
+  }
 }
 
 
 // =========================================
-// FULL YEAR GALLERY - PINTEREST MASONRY
+// FULL YEAR GALLERY
 // =========================================
 
 async function renderYearGallery(gallery, year) {
@@ -308,57 +386,14 @@ async function renderYearGallery(gallery, year) {
   count.className = "photo-count";
   count.textContent = `${photos.length} photos`;
 
-  const grid = document.createElement("div");
-  grid.className = "photo-grid";
-
-  // Six columns on desktop, four on smaller screens,
-  // and two on mobile.
-  const columnCount = window.innerWidth <= 768
-    ? 2
-    : window.innerWidth <= 992
-      ? 4
-      : window.innerWidth <= 1200
-        ? 5
-        : 6;
-
-  const columns = [];
-  const columnHeights = [];
-
-  for (let i = 0; i < columnCount; i++) {
-    const column = document.createElement("div");
-
-    column.className = "photo-column";
-
-    columns.push(column);
-    columnHeights.push(0);
-
-    grid.appendChild(column);
-  }
-
-  // Get image dimensions to balance the columns.
-  const loadedPhotos = await Promise.all(
-    photos.map(photo => getImageDimensions(photo))
-  );
-
-  // Assign each photo to the currently shortest column.
-  loadedPhotos.forEach(({ photo, ratio }) => {
-    const shortestIndex = columnHeights.indexOf(
-      Math.min(...columnHeights)
-    );
-
-    columns[shortestIndex].appendChild(
-      createPhoto(photo)
-    );
-
-    columnHeights[shortestIndex] += ratio;
-  });
-
   section.appendChild(backLink);
   section.appendChild(heading);
   section.appendChild(count);
-  section.appendChild(grid);
 
   gallery.appendChild(section);
+
+  // Use the same masonry layout as the year overview.
+  await populateMasonryGrid(section, photos);
 }
 
 
