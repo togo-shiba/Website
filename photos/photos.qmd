@@ -1,6 +1,6 @@
 
 ---
-title: "Photos"
+title: "Shots of life!!!"
 ---
 
 <div id="photo-gallery"></div>
