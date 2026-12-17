@@ -290,85 +290,81 @@
    BOOK GALLERY
 ================================= */
 
+/* Bookshelf Grid */
 .book-gallery {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2.5rem 1.8rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
 }
 
+/* Individual Book */
 .book-item {
-  display: block;
-  color: inherit !important;
-  text-decoration: none !important;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
   min-width: 0;
 }
 
+/* Book Cover */
 .book-cover {
   width: 100%;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  background: transparent;
-  transition: transform 0.25s ease;
+  border-radius: 6px;
 }
 
 .book-cover img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
-  filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.20));
-  transition: filter 0.25s ease;
-}
-
-.book-item:hover .book-cover {
-  transform: translateY(-7px) rotate(-1deg);
+  transition: transform 0.3s ease;
 }
 
 .book-item:hover .book-cover img {
-  filter: drop-shadow(5px 10px 8px rgba(0,0,0,0.22));
+  transform: scale(1.04);
 }
 
+/* Book Information */
 .book-info {
-  padding-top: 0.9rem;
+  padding-top: 10px;
 }
 
 .book-info h3 {
   font-size: 0.95rem;
-  font-weight: 650;
-  line-height: 1.35;
-  margin: 0 0 0.25rem;
+  margin: 0 0 5px;
+  line-height: 1.4;
 }
 
 .book-author {
-  font-size: 0.82rem;
-  opacity: 0.7;
-  margin: 0;
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0 0 6px;
 }
 
 .book-rating {
-  font-size: 0.82rem;
-  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  margin: 0 0 6px;
 }
 
 .book-status {
-  display: inline-block;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.65;
-  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: #777;
 }
 
-@media (max-width: 900px) {
+/* Responsive Layout */
+@media (max-width: 768px) {
   .book-gallery {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
   .book-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1rem;
+    gap: 14px;
   }
 }
