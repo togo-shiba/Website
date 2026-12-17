@@ -21,6 +21,20 @@
     "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
   },
   {
+    "objectID": "about/about.html",
+    "href": "about/about.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "For rendering purposes, testing out if my changes were committed well"
+  },
+  {
+    "objectID": "projects/projects.html",
+    "href": "projects/projects.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "For rendering purposes"
+  },
+  {
     "objectID": "books/books.html",
     "href": "books/books.html",
     "title": "Read More!!!",
@@ -39,28 +53,14 @@
     "href": "books/books.html#currently-reading",
     "title": "Read More!!!",
     "section": "Currently Reading 📚",
-    "text": "Currently Reading 📚\n\n\n\n\nNo matching items"
+    "text": "Currently Reading 📚\n\n\n\n  \n\n    \n      \n    \n\n    \n      Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython\n\n      \n        Wes McKinney\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Reading\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Trustworthy Online Controlled Experiments\n\n      \n        Ron Kohavi\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Reading\n      \n    \n\n  \n\n\nNo matching items"
   },
   {
     "objectID": "books/books.html#will-read",
     "href": "books/books.html#will-read",
     "title": "Read More!!!",
     "section": "Will Read 👀",
-    "text": "Will Read 👀\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "projects/projects.html",
-    "href": "projects/projects.html",
-    "title": "Life of a Gavin",
-    "section": "",
-    "text": "For rendering purposes"
-  },
-  {
-    "objectID": "about/about.html",
-    "href": "about/about.html",
-    "title": "Life of a Gavin",
-    "section": "",
-    "text": "For rendering purposes, testing out if my changes were committed well"
+    "text": "Will Read 👀\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
