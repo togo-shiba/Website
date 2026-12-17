@@ -1,5 +1,11 @@
 [
   {
+    "listing": "/books/books.html",
+    "items": [
+      "/books/resources/Getting_to_yes.html"
+    ]
+  },
+  {
     "listing": "/technical/technical.html",
     "items": [
       "/technical/resources/P-Value.html"

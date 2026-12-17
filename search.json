@@ -14,11 +14,39 @@
     "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
   },
   {
-    "objectID": "books/books.html",
-    "href": "books/books.html",
+    "objectID": "books/book-gallery.ejs.html",
+    "href": "books/book-gallery.ejs.html",
     "title": "Life of a Gavin",
     "section": "",
-    "text": "For rendering purposes"
+    "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
+  },
+  {
+    "objectID": "books/books.html",
+    "href": "books/books.html",
+    "title": "Read More!!!",
+    "section": "",
+    "text": "Roger Fisher and William Ury\n      \n\n      \n        ★ 3.5 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "books/books.html#finished",
+    "href": "books/books.html#finished",
+    "title": "Read More!!!",
+    "section": "",
+    "text": "Roger Fisher and William Ury\n      \n\n      \n        ★ 3.5 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "books/books.html#currently-reading",
+    "href": "books/books.html#currently-reading",
+    "title": "Read More!!!",
+    "section": "Currently Reading 📚",
+    "text": "Currently Reading 📚\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "books/books.html#will-read",
+    "href": "books/books.html#will-read",
+    "title": "Read More!!!",
+    "section": "Will Read 👀",
+    "text": "Will Read 👀\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/projects.html",
