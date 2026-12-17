@@ -1,38 +1,10 @@
 [
   {
-    "objectID": "yaps/yaps.html",
-    "href": "yaps/yaps.html",
-    "title": "Life of a Gavin",
+    "objectID": "technical/resources/P-Value.html",
+    "href": "technical/resources/P-Value.html",
+    "title": "Understanding P-Values",
     "section": "",
-    "text": "For rendering purposes"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Life of a Gavin",
-    "section": "",
-    "text": "Hello!!!! This is Gavin, I wonder how this is going to turn out, but this could be fun. So, let’s see how this goes.\nThis is my way to keep myself accountable to my goals, but also write down my learnings. Realistically, I don’t imagine anyone will go to my site, but this is more for myself so I’m excited about building it out.\nRight now the components I’m thinking of is something like this..\nPhotos - pinterest type design, ideally I want to add photos of friends/families/fun moments too, but for now while I’m setting up, it’s just scenic and food\nBooks - Mmmm a star system review, synthesis of takeaways that I wrote (about section), thoughts, and applications, picture of the book maybe as well or different font size?\nDS/ML/Stats - A lot, if not everything inside is kind of connected, I want to create notes for myself about it.\nYaps - random short entries about any topic I feel like"
-  },
-  {
-    "objectID": "about/about.html",
-    "href": "about/about.html",
-    "title": "Life of a Gavin",
-    "section": "",
-    "text": "For rendering purposes, testing out if my changes were committed well"
-  },
-  {
-    "objectID": "projects/projects.html",
-    "href": "projects/projects.html",
-    "title": "Life of a Gavin",
-    "section": "",
-    "text": "For rendering purposes"
-  },
-  {
-    "objectID": "books/books.html",
-    "href": "books/books.html",
-    "title": "Life of a Gavin",
-    "section": "",
-    "text": "For rendering purposes"
+    "text": "This is for testing purposes to see how it does so far"
   },
   {
     "objectID": "Site_creation.html",
@@ -42,6 +14,41 @@
     "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
   },
   {
+    "objectID": "books/books.html",
+    "href": "books/books.html",
+    "title": "Read More!!!",
+    "section": "",
+    "text": "Roger Fisher and William Ury\n      \n\n      \n        ★ 3.5 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/projects.html",
+    "href": "projects/projects.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "For rendering purposes"
+  },
+  {
+    "objectID": "about/about.html",
+    "href": "about/about.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "For rendering purposes, testing out if my changes were committed well"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "Hello!!!! This is Gavin, I wonder how this is going to turn out, but this could be fun. So, let’s see how this goes.\nThis is my way to keep myself accountable to my goals, but also write down my learnings. Realistically, I don’t imagine anyone will go to my site, but this is more for myself so I’m excited about building it out.\nRight now the components I’m thinking of is something like this..\nPhotos - pinterest type design, ideally I want to add photos of friends/families/fun moments too, but for now while I’m setting up, it’s just scenic and food\nBooks - Mmmm a star system review, synthesis of takeaways that I wrote (about section), thoughts, and applications, picture of the book maybe as well or different font size?\nDS/ML/Stats - A lot, if not everything inside is kind of connected, I want to create notes for myself about it.\nYaps - random short entries about any topic I feel like"
+  },
+  {
+    "objectID": "yaps/yaps.html",
+    "href": "yaps/yaps.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "For rendering purposes"
+  },
+  {
     "objectID": "technical/technical.html",
     "href": "technical/technical.html",
     "title": "DS / ML / Stats",
@@ -49,10 +56,45 @@
     "text": "Understanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "technical/resources/P-Value.html",
-    "href": "technical/resources/P-Value.html",
-    "title": "Understanding P-Values",
+    "objectID": "books/book-gallery.ejs.html",
+    "href": "books/book-gallery.ejs.html",
+    "title": "Life of a Gavin",
     "section": "",
-    "text": "This is for testing purposes to see how it does so far"
+    "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
+  },
+  {
+    "objectID": "books/books.html#read",
+    "href": "books/books.html#read",
+    "title": "Read More!!!",
+    "section": "",
+    "text": "No matching items"
+  },
+  {
+    "objectID": "books/books.html#reading",
+    "href": "books/books.html#reading",
+    "title": "Read More!!!",
+    "section": "READING",
+    "text": "READING\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "books/books.html#will-read",
+    "href": "books/books.html#will-read",
+    "title": "Read More!!!",
+    "section": "Will Read 👀",
+    "text": "Will Read 👀\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "books/books.html#finished",
+    "href": "books/books.html#finished",
+    "title": "Read More!!!",
+    "section": "",
+    "text": "Roger Fisher and William Ury\n      \n\n      \n        ★ 3.5 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "books/books.html#currently-reading",
+    "href": "books/books.html#currently-reading",
+    "title": "Read More!!!",
+    "section": "Currently Reading 📚",
+    "text": "Currently Reading 📚\n\n\n\n\nNo matching items"
   }
 ]

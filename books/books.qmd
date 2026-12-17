@@ -1,1 +1,41 @@
-For rendering purposes
+
+---
+title: "Read More!!!"
+
+listing:
+  - id: read
+    contents: "resources/*.qmd"
+    type: custom
+    template: book-gallery.ejs.md
+    include:
+      status: "Read"
+
+  - id: reading
+    contents: "resources/*.qmd"
+    type: custom
+    template: book-gallery.ejs.md
+    include:
+      status: "Reading"
+
+  - id: will-read
+    contents: "resources/*.qmd"
+    type: custom
+    template: book-gallery.ejs.md
+    include:
+      status: "Will Read"
+---
+
+## Finished 🙂‍↕
+
+::: {#read}
+:::
+
+## Currently Reading 📚
+
+::: {#reading}
+:::
+
+## Will Read 👀
+
+::: {#will-read}
+:::

@@ -1,0 +1,11 @@
+---
+title: "Getting to Yes: Negotiating Agreement Without Giving In "
+author: "Roger Fisher and William Ury"
+description: "Fair negotiation"
+status: "Read"
+rating: 3.5
+categories:
+  - Psychology
+  - Self-Improvement
+image: "https://www.pon.harvard.edu/wp-content/uploads/images/posts/getting-to-yes-1-1.jpg"
+---
