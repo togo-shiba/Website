@@ -7,18 +7,11 @@
     "text": "For rendering purposes"
   },
   {
-    "objectID": "books/books.html",
-    "href": "books/books.html",
+    "objectID": "index.html",
+    "href": "index.html",
     "title": "Life of a Gavin",
     "section": "",
-    "text": "For rendering purposes"
-  },
-  {
-    "objectID": "projects/projects.html",
-    "href": "projects/projects.html",
-    "title": "Life of a Gavin",
-    "section": "",
-    "text": "For rendering purposes"
+    "text": "Hello!!!! This is Gavin, I wonder how this is going to turn out, but this could be fun. So, let’s see how this goes.\nThis is my way to keep myself accountable to my goals, but also write down my learnings. Realistically, I don’t imagine anyone will go to my site, but this is more for myself so I’m excited about building it out.\nRight now the components I’m thinking of is something like this..\nPhotos - pinterest type design, ideally I want to add photos of friends/families/fun moments too, but for now while I’m setting up, it’s just scenic and food\nBooks - Mmmm a star system review, synthesis of takeaways that I wrote (about section), thoughts, and applications, picture of the book maybe as well or different font size?\nDS/ML/Stats - A lot, if not everything inside is kind of connected, I want to create notes for myself about it.\nYaps - random short entries about any topic I feel like"
   },
   {
     "objectID": "about/about.html",
@@ -28,10 +21,38 @@
     "text": "For rendering purposes, testing out if my changes were committed well"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
+    "objectID": "projects/projects.html",
+    "href": "projects/projects.html",
     "title": "Life of a Gavin",
     "section": "",
-    "text": "Hello!!!! This is Gavin, I wonder how this is going to turn out, but this could be fun. So, let’s see how this goes.\nThis is my way to keep myself accountable to my goals, but also write down my learnings. Realistically, I don’t imagine anyone will go to my site, but this is more for myself so I’m excited about building it out.\nRight now the components I’m thinking of is something like this..\nPhotos - pinterest type design, ideally I want to add photos of friends/families/fun moments too, but for now while I’m setting up, it’s just scenic and food\nBooks - Mmmm a star system review, synthesis of takeaways that I wrote (about section), thoughts, and applications, picture of the book maybe as well or different font size?\nDS/ML/Stats - A lot, if not everything inside is kind of connected, I want to create notes for myself about it.\nYaps - random short entries about any topic I feel like"
+    "text": "For rendering purposes"
+  },
+  {
+    "objectID": "books/books.html",
+    "href": "books/books.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "For rendering purposes"
+  },
+  {
+    "objectID": "Site_creation.html",
+    "href": "Site_creation.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
+  },
+  {
+    "objectID": "technical/technical.html",
+    "href": "technical/technical.html",
+    "title": "DS / ML / Stats",
+    "section": "",
+    "text": "Understanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "technical/resources/P-Value.html",
+    "href": "technical/resources/P-Value.html",
+    "title": "Understanding P-Values",
+    "section": "",
+    "text": "This is for testing purposes to see how it does so far"
   }
 ]

@@ -1,0 +1,14 @@
+---
+title: "DS / ML / Stats"
+listing:
+  contents: "resources/*.qmd"
+  type: grid
+  sort: "date desc"
+  fields: [title, description, date, categories]
+  grid-columns: 3
+  grid-item-border: true
+  grid-item-align: left
+  sort-ui: false
+  filter-ui: false
+---
+
