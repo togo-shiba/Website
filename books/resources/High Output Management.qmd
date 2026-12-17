@@ -1,0 +1,14 @@
+---
+title: "High Output Management"
+author: "Andrew S. Grove"
+description: "Navigating real-life business scenarios and a powerful management manifesto with the ability to revolutionize the way we work."
+status: "Will Read"
+rating: 5.0
+categories:
+  - Managing
+  - Career Growth
+image: "https://m.media-amazon.com/images/I/71nEIG8sm5L._SY522_.jpg"
+---
+
+
+

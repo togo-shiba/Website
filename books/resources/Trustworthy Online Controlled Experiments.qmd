@@ -1,0 +1,11 @@
+---
+title: "Trustworthy Online Controlled Experiments"
+author: "Ron Kohavi"
+description: "Trustworthy online controlled experiments, or A/B tests."
+status: "Reading"
+rating: 5.0
+categories:
+  - Experimentation
+  - Statistics
+image: "https://m.media-amazon.com/images/I/61g+FUzSgBL._SY522_.jpg"
+---

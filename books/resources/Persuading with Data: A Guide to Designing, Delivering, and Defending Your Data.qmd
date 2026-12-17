@@ -1,0 +1,15 @@
+---
+title: "Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data"
+author: "A Miro Kazakoff "
+description: "Instructional guide to data visualization, strategic communication, and delivery best practices."
+status: "Will Read"
+rating: 5.0
+categories:
+  - Managing
+  - Career Growth
+  - Communication
+image: "https://m.media-amazon.com/images/I/619mXwcZx+L._SY522_.jpg"
+---
+
+
+

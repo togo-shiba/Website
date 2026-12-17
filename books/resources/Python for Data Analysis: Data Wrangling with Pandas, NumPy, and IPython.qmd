@@ -1,0 +1,13 @@
+---
+title: "Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython"
+author: "Wes McKinney"
+description: "Practical, modern introduction to data science tools in Python"
+status: "Reading"
+rating: 5.0
+categories:
+  - Python
+  - Data Analysis
+image: "https://m.media-amazon.com/images/I/912I2EtdCbL._SY522_.jpg"
+---
+
+

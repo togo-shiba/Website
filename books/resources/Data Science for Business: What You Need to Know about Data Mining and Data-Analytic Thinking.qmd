@@ -1,0 +1,14 @@
+---
+title: "Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking"
+author: " Foster Provost, Tom Fawcett "
+description: "Introduces the fundamental principles of data science, and walks you through the 'data-analytic thinking' necessary for extracting useful knowledge and business value from the data you collect."
+status: "Will Read"
+rating: 5.0
+categories:
+  - Applied Data Science
+  - Career Growth
+  - Data Mining
+image: "https://m.media-amazon.com/images/I/91lOK2jVqPL._SY522_.jpg"
+---
+
+
