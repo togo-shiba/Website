@@ -1,3 +1,24 @@
+website:
+  title: "Life of a Gavin"
+
+  navbar:
+    title: "Life of a Gavin"
+    title-href: index.qmd
+
+    left:
+      - text: "About"
+        href: about/about.qmd
+      - text: "Photography"
+        href: photos/photos.qmd
+      - text: "Projects"
+        href: projects/projects.qmd
+      - text: "Books"
+        href: books/book-gallery.ejs
+      - text: "DS/ML/Stats"
+        href: technical/technical.qmd
+      - text: "Yaps"
+        href: yaps/index.qmd
+
 project:
   type: website
   output-dir: _site
