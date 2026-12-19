@@ -1,6 +1,15 @@
 
 ---
 title: "Home"
+
+listing:
+  - id: homepage-books
+    contents: "books/resources/*.qmd"
+    type: custom
+    template: books/book-gallery.ejs.md
+    sort: "date"
+    sort-direction: desc
+    max-items: 4
 ---
 
 <div class="home-intro">
@@ -46,6 +55,9 @@ A collection of places, moments, and memories captured along the way.
 ### [Books 📖](books/books.qmd)
 
 Books I've read, books I'm reading, and thoughts worth keeping.
+
+::: {#homepage-books}
+:::
 
 </div>
 
