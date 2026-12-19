@@ -1,13 +1,11 @@
 
 ---
-title: ""
+title: "Home"
 ---
 
 <div class="home-intro">
 
-# Hello there! 👋
-
-Welcome to my page, ta-dah.
+# Hello there!!! 👋
 
 A little corner of the internet where I keep things I'm learning, doing, reading, and thinking about. This is the life of a Gavin 😛
 
@@ -40,7 +38,6 @@ A collection of places, moments, and memories captured along the way.
 
 <div id="homepage-photos"></div>
 
-<a href="photos/photos.qmd">View all photos →</a>
 
 </div>
 
