@@ -1,4 +1,3 @@
-
 ---
 title: "Home"
 
@@ -48,6 +47,7 @@ A collection of places, moments, and memories captured along the way.
 
 <div class="homepage-photo-link">
 
+</div>
 
 </div>
 
@@ -91,4 +91,3 @@ Random thoughts, life lessons, observations, and occasional ramblings.
 </div>
 
 <script src="/scripts/homepage-photos.js"></script>
-<script src="/scripts/homepage.js"></script>

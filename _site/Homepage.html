@@ -211,7 +211,7 @@ window.Quarto = {
 
 <section id="hello-there" class="level1 home-intro">
 <h1>Hello there!!! 👋</h1>
-<p>A little corner of the internet where I keep things I’m learning, doing, reading, and thinking about. This is the life of a Gavin 😛</p>
+<p>A little corner of the internet where I keep things I’m learning, doing, reading, and thinking about. This is the life of a Gavin. Not the most exciting, but hopefully it’ll be fulfilling one 😛</p>
 </section>
 <div class="home-layout">
 <div class="home-nav">
@@ -239,7 +239,7 @@ A LITTLE BIT OF EVERYTHING
 
 </div>
 <div class="homepage-photo-link">
-<script src="./scripts/homepage-photos.js"></script>
+
 </div>
 </section>
 <section id="books" class="level3 home-section">
@@ -362,6 +362,7 @@ A LITTLE BIT OF EVERYTHING
 </section>
 </div>
 </div>
+<script src="./scripts/homepage-photos.js"></script>
 <script src="./scripts/homepage.js"></script>
 
 
@@ -442,7 +443,7 @@ A LITTLE BIT OF EVERYTHING
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/gavin-lee\.com");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
