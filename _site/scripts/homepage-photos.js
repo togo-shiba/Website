@@ -99,7 +99,7 @@ function createHomepagePhoto(photo) {
 
   img.src = photo.url;
   img.alt = photo.name || "Gallery photo";
-  img.loading = "lazy";
+  img.loading = "eager";
   img.decoding = "async";
 
   // Reuse Photography page lightbox.

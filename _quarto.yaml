@@ -5,20 +5,6 @@ website:
     title: "Home"
     title-href: Homepage.qmd
 
-    left:
-      - text: "About"
-        href: about/about.qmd
-      - text: "Photography"
-        href: photos/photos.qmd
-      - text: "Projects"
-        href: projects/projects.qmd
-      - text: "Books"
-        href: books/books.qmd
-      - text: "DS/ML/Stats"
-        href: technical/technical.qmd
-      - text: "Yaps"
-        href: yaps/yaps.qmd
-
 project:
   type: website
   output-dir: _site
