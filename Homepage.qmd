@@ -15,7 +15,7 @@ listing:
 
 # Hello there!!! 👋
 
-A little corner of the internet where I keep things I'm learning, doing, reading, and thinking about. This is the life of a Gavin 😛
+A little corner of the internet where I keep things I'm learning, doing, reading, and thinking about. This is the life of a Gavin. Not the most exciting, but hopefully it'll be fulfilling one 😛
 
 </div>
 
@@ -40,7 +40,7 @@ A little corner of the internet where I keep things I'm learning, doing, reading
 
 <div class="section-label">A LITTLE BIT OF EVERYTHING</div>
 
-### [Photography 📸](photos/photos.qmd)
+### [Photography  📸](photos/photos.qmd)
 
 A collection of places, moments, and memories captured along the way.
 
@@ -48,14 +48,12 @@ A collection of places, moments, and memories captured along the way.
 
 <div class="homepage-photo-link">
 
-<script src="/scripts/homepage-photos.js"></script>
-
 
 </div>
 
 <div class="home-section">
 
-### [Books 📖](books/books.qmd)
+### [Books  📖](books/books.qmd)
 
 Books I've read, books I'm reading, and thoughts worth keeping.
 
@@ -74,7 +72,7 @@ Things I've built, experiments I've worked on, and ideas I've explored.
 
 <div class="home-section">
 
-### [Currently Exploring 🧠](technical/technical.qmd)
+### [Currently Exploring  🧠](technical/technical.qmd)
 
 Data science, machine learning, statistics, visualization, and whatever else happens to be interesting.
 
@@ -82,7 +80,7 @@ Data science, machine learning, statistics, visualization, and whatever else hap
 
 <div class="home-section">
 
-### [Yaps 🗣️](yaps/yaps.qmd)
+### [Yaps  🗣️](yaps/yaps.qmd)
 
 Random thoughts, life lessons, observations, and occasional ramblings.
 
@@ -92,4 +90,5 @@ Random thoughts, life lessons, observations, and occasional ramblings.
 
 </div>
 
+<script src="/scripts/homepage-photos.js"></script>
 <script src="/scripts/homepage.js"></script>
