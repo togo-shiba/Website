@@ -1,8 +1,14 @@
 
 ---
-title: "Shots of life!!!"
+title: "Shots of Life!!!"
 ---
 
+<img
+  class="photo-doodle"
+  src="../doodles/photography.png"
+  alt="Little doodle character shooting a photo"
+  loading="eager"
+>
 <div id="photo-gallery"></div>
 
 <script src="/scripts/photos.js"></script>

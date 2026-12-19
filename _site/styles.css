@@ -601,3 +601,11 @@
     width: 180px;
   }
 }
+
+/* Photography page characer */
+.photo-doodle {
+  height: 360px;
+  width: auto;
+  display: block;
+  margin-bottom: 20px;
+}
