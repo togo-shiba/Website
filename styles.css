@@ -562,30 +562,42 @@
   margin: 20px 0;
 }
 
-/* Reuse Photography page masonry styles */
-.homepage-photo-grid .photo-masonry {
+/* Character and Homepage sizing */
+.home-intro {
   display: flex;
-  gap: 10px;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
+  gap: 2rem;
 }
 
-.homepage-photo-grid .photo-column {
-  display: flex;
-  flex-direction: column;
+.home-intro-character {
+  flex: 0 0 auto;
+}
+
+.home-intro-character img {
+  width: 260px;
+  height: auto;
+  display: block;
+}
+
+.home-intro-text {
   flex: 1;
   min-width: 0;
-  gap: 10px;
 }
 
-.homepage-photo-grid .photo-item {
-  width: 100%;
-  overflow: hidden;
-  cursor: pointer;
+.home-intro-text h1 {
+  margin-top: 0;
 }
 
-.homepage-photo-grid .photo-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+/* Mobile: stack character above text */
+@media (max-width: 700px) {
+  .home-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .home-intro-character img {
+    width: 180px;
+  }
 }

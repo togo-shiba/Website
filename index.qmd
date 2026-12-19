@@ -1,5 +1,6 @@
+
 ---
-title: "Home"
+title: ""
 
 listing:
   - id: homepage-books
@@ -12,9 +13,15 @@ listing:
 
 <div class="home-intro">
 
-# Hello there!!! 👋
+<div class="home-intro-character">
+<img src="doodles/peeking.png" alt="Little doodle character peeking over a ledge" loading="eager">
+</div>
 
-A little corner where I keep things I'm learning, doing, reading, and thinking about. This is the life of a Gavin. Defintely not the most exciting, but hopefully it'll be a fulfilling one 😛
+<div class="home-intro-text">
+<h1>Hello! </h1>
+<p>This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.</p>
+<p>Not the most exciting, but hopefully a fulfilling one 😛</p>
+</div>
 
 </div>
 
@@ -39,21 +46,20 @@ A little corner where I keep things I'm learning, doing, reading, and thinking a
 
 <div class="section-label">A LITTLE BIT OF EVERYTHING</div>
 
-### [Photography  📸](photos/photos.qmd)
+### [Photography 📸](photos/photos.qmd)
 
 A collection of places, moments, and memories captured along the way.
 
 <div id="homepage-photo-gallery" class="homepage-photo-grid"></div>
 
 <div class="homepage-photo-link">
-
 </div>
 
 </div>
 
 <div class="home-section">
 
-### [Books  📖](books/books.qmd)
+### [Books 📖](books/books.qmd)
 
 Books I've read, books I'm reading, and thoughts worth keeping.
 
@@ -72,7 +78,7 @@ Things I've built, experiments I've worked on, and ideas I've explored.
 
 <div class="home-section">
 
-### [Currently Exploring  🧠](technical/technical.qmd)
+### [Currently Exploring 🧠](technical/technical.qmd)
 
 Data science, machine learning, statistics, visualization, and whatever else happens to be interesting.
 
@@ -80,7 +86,7 @@ Data science, machine learning, statistics, visualization, and whatever else hap
 
 <div class="home-section">
 
-### [Yaps  🗣️](yaps/yaps.qmd)
+### [Yaps 🗣️](yaps/yaps.qmd)
 
 Random thoughts, life lessons, observations, and occasional ramblings.
 
