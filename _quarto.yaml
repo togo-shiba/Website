@@ -3,7 +3,7 @@ website:
 
   navbar:
     title: "Life of a Gavin"
-    title-href: index.qmd
+    title-href: Homepage.qmd
 
     left:
       - text: "About"
