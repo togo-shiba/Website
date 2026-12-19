@@ -555,51 +555,37 @@
 }
 
 
-/* Homepage photo gallery */
+/* Homepage photography gallery */
 
 .homepage-photo-grid {
-  columns: 3;
-  column-gap: 14px;
-  margin: 24px 0;
+  width: 100%;
+  margin: 20px 0;
 }
 
-.homepage-photo-item {
-  break-inside: avoid;
-  margin-bottom: 14px;
+/* Reuse Photography page masonry styles */
+.homepage-photo-grid .photo-masonry {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.homepage-photo-grid .photo-column {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+
+.homepage-photo-grid .photo-item {
+  width: 100%;
   overflow: hidden;
-  border-radius: 5px;
+  cursor: pointer;
 }
 
-.homepage-photo-item img {
+.homepage-photo-grid .photo-item img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.3s ease;
-}
-
-.homepage-photo-item:hover img {
-  transform: scale(1.03);
-}
-
-.homepage-photo-link {
-  text-align: right;
-  margin: 12px 0 36px;
-}
-
-.homepage-photo-link a {
-  text-decoration: none;
-  font-size: 0.9rem;
-}
-
-/* Mobile layout */
-
-@media (max-width: 650px) {
-  .homepage-photo-grid {
-    columns: 2;
-    column-gap: 10px;
-  }
-
-  .homepage-photo-item {
-    margin-bottom: 10px;
-  }
+  object-fit: cover;
 }

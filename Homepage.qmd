@@ -44,7 +44,11 @@ A little corner of the internet where I keep things I'm learning, doing, reading
 
 A collection of places, moments, and memories captured along the way.
 
-<div id="homepage-photos"></div>
+<div id="homepage-photo-gallery" class="homepage-photo-grid"></div>
+
+<div class="homepage-photo-link">
+
+<script src="/scripts/homepage-photos.js"></script>
 
 
 </div>
