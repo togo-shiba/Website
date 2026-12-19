@@ -553,3 +553,53 @@
   object-fit: cover;
   border-radius: 8px;
 }
+
+
+/* Homepage photo gallery */
+
+.homepage-photo-grid {
+  columns: 3;
+  column-gap: 14px;
+  margin: 24px 0;
+}
+
+.homepage-photo-item {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.homepage-photo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.homepage-photo-item:hover img {
+  transform: scale(1.03);
+}
+
+.homepage-photo-link {
+  text-align: right;
+  margin: 12px 0 36px;
+}
+
+.homepage-photo-link a {
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .homepage-photo-grid {
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .homepage-photo-item {
+    margin-bottom: 10px;
+  }
+}
