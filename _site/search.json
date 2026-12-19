@@ -9,14 +9,14 @@
   {
     "objectID": "Site_creation.html",
     "href": "Site_creation.html",
-    "title": "Life of a Gavin",
+    "title": "",
     "section": "",
     "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
   },
   {
     "objectID": "books/book-gallery.ejs.html",
     "href": "books/book-gallery.ejs.html",
-    "title": "Life of a Gavin",
+    "title": "",
     "section": "",
     "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
   },
@@ -30,7 +30,7 @@
   {
     "objectID": "about/about.html",
     "href": "about/about.html",
-    "title": "Life of a Gavin",
+    "title": "",
     "section": "",
     "text": "For rendering purposes, testing out if my changes were committed well"
   },
@@ -79,7 +79,7 @@
   {
     "objectID": "yaps/yaps.html",
     "href": "yaps/yaps.html",
-    "title": "Life of a Gavin",
+    "title": "",
     "section": "",
     "text": "For rendering purposes"
   },
