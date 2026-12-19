@@ -7,8 +7,7 @@ listing:
     contents: "books/resources/*.qmd"
     type: custom
     template: books/book-gallery.ejs.md
-    sort: "date"
-    sort-direction: desc
+    sort: "date desc"
     max-items: 4
 ---
 
