@@ -7,11 +7,11 @@
     "text": "This is for testing purposes to see how it does so far"
   },
   {
-    "objectID": "yaps/yaps.html",
-    "href": "yaps/yaps.html",
+    "objectID": "Site_creation.html",
+    "href": "Site_creation.html",
     "title": "Home",
     "section": "",
-    "text": "For rendering purposes"
+    "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
   },
   {
     "objectID": "books/book-gallery.ejs.html",
@@ -70,18 +70,18 @@
     "text": "Will Read 👀\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items"
   },
   {
-    "objectID": "Site_creation.html",
-    "href": "Site_creation.html",
-    "title": "Home",
-    "section": "",
-    "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
-  },
-  {
-    "objectID": "Homepage.html",
-    "href": "Homepage.html",
+    "objectID": "index.html",
+    "href": "index.html",
     "title": "Home",
     "section": "",
     "text": "Hello there!!! 👋\nA little corner of the internet where I keep things I’m learning, doing, reading, and thinking about. This is the life of a Gavin. Not the most exciting, but hopefully it’ll be fulfilling one 😛\n\n\n\n\nEXPLORE\n\n\nAbout\nPhotography\nProjects\nBooks\nDS/ML/Stats\nYaps\n\n\n\n\n\nA LITTLE BIT OF EVERYTHING\n\n\nPhotography 📸\nA collection of places, moments, and memories captured along the way.\n\n\n\n\n\n\n\n\n\nBooks 📖\nBooks I’ve read, books I’m reading, and thoughts worth keeping.\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Getting to Yes: Negotiating Agreement Without Giving In\n\n      \n        Roger Fisher and William Ury\n      \n\n      \n        ★ 3.75 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items\n\n\n\nProjects 💻\nThings I’ve built, experiments I’ve worked on, and ideas I’ve explored.\n\n\nCurrently Exploring 🧠\nData science, machine learning, statistics, visualization, and whatever else happens to be interesting.\n\n\nYaps 🗣️\nRandom thoughts, life lessons, observations, and occasional ramblings."
+  },
+  {
+    "objectID": "yaps/yaps.html",
+    "href": "yaps/yaps.html",
+    "title": "Home",
+    "section": "",
+    "text": "For rendering purposes"
   },
   {
     "objectID": "technical/technical.html",
@@ -89,12 +89,5 @@
     "title": "DS / ML / Stats",
     "section": "",
     "text": "Understanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Home",
-    "section": "",
-    "text": "Hello there!!! 👋\nA little corner of the internet where I keep things I’m learning, doing, reading, and thinking about. This is the life of a Gavin. Not the most exciting, but hopefully it’ll be fulfilling one 😛\n\n\n\n\nEXPLORE\n\n\nAbout\nPhotography\nProjects\nBooks\nDS/ML/Stats\nYaps\n\n\n\n\n\nA LITTLE BIT OF EVERYTHING\n\n\nPhotography 📸\nA collection of places, moments, and memories captured along the way.\n\n\n\n\n\n\n\n\n\nBooks 📖\nBooks I’ve read, books I’m reading, and thoughts worth keeping.\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Getting to Yes: Negotiating Agreement Without Giving In\n\n      \n        Roger Fisher and William Ury\n      \n\n      \n        ★ 3.75 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items\n\n\n\nProjects 💻\nThings I’ve built, experiments I’ve worked on, and ideas I’ve explored.\n\n\nCurrently Exploring 🧠\nData science, machine learning, statistics, visualization, and whatever else happens to be interesting.\n\n\nYaps 🗣️\nRandom thoughts, life lessons, observations, and occasional ramblings."
   }
 ]

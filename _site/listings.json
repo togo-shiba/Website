@@ -11,7 +11,7 @@
     ]
   },
   {
-    "listing": "/Homepage.html",
+    "listing": "/index.html",
     "items": [
       "/books/resources/Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking.html",
       "/books/resources/Getting_to_yes.html",
@@ -25,17 +25,6 @@
     "listing": "/technical/technical.html",
     "items": [
       "/technical/resources/P-Value.html"
-    ]
-  },
-  {
-    "listing": "/index.html",
-    "items": [
-      "/books/resources/Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking.html",
-      "/books/resources/Getting_to_yes.html",
-      "/books/resources/High Output Management.html",
-      "/books/resources/Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data.html",
-      "/books/resources/Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython.html",
-      "/books/resources/Trustworthy Online Controlled Experiments.html"
     ]
   }
 ]
