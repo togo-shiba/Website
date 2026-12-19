@@ -1,14 +1,83 @@
-Hello!!!! This is Gavin, I wonder how this is going to turn out, but this could be fun. So, let's see how this goes.
 
-This is my way to keep myself accountable to my goals, but also write down my learnings. 
-Realistically, I don't imagine anyone will go to my site, but this is more for myself so I'm excited about building it out.
+---
+title: ""
+---
 
-Right now the components I'm thinking of is something like this..
+<div class="home-intro">
 
-Photos - pinterest type design, ideally I want to add photos of friends/families/fun moments too, but for now while I'm setting up, it's just scenic and food
+# Hello there! 👋
 
-Books - Mmmm a star system review, synthesis of takeaways that I wrote (about section), thoughts, and applications, picture of the book maybe as well or different font size?
+Welcome to my page, ta-dah.
 
-DS/ML/Stats - A lot, if not everything inside is kind of connected, I want to create notes for myself about it. 
+A little corner of the internet where I keep things I'm learning, doing, reading, and thinking about. This is the life of a Gavin 😛
 
-Yaps - random short entries about any topic I feel like
+</div>
+
+<div class="home-layout">
+
+<div class="home-nav">
+
+<div class="section-label">EXPLORE</div>
+
+- [About](about/about.qmd)
+- [Photography](photos/photos.qmd)
+- [Projects](projects/projects.qmd)
+- [Books](books/books.qmd)
+- [DS/ML/Stats](technical/technical.qmd)
+- [Yaps](yaps/yaps.qmd)
+
+</div>
+
+<div class="home-content">
+
+<div class="home-section">
+
+<div class="section-label">A LITTLE BIT OF EVERYTHING</div>
+
+### [Photography 📸](photos/photos.qmd)
+
+A collection of places, moments, and memories captured along the way.
+
+<div id="homepage-photos"></div>
+
+<a href="photos/photos.qmd">View all photos →</a>
+
+</div>
+
+<div class="home-section">
+
+### [Books 📖](books/books.qmd)
+
+Books I've read, books I'm reading, and thoughts worth keeping.
+
+</div>
+
+<div class="home-section">
+
+### [Projects 💻](projects/projects.qmd)
+
+Things I've built, experiments I've worked on, and ideas I've explored.
+
+</div>
+
+<div class="home-section">
+
+### [Currently Exploring 🧠](technical/technical.qmd)
+
+Data science, machine learning, statistics, visualization, and whatever else happens to be interesting.
+
+</div>
+
+<div class="home-section">
+
+### [Yaps 🗣️](yaps/yaps.qmd)
+
+Random thoughts, life lessons, observations, and occasional ramblings.
+
+</div>
+
+</div>
+
+</div>
+
+<script src="/scripts/homepage.js"></script>

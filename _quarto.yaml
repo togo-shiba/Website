@@ -3,35 +3,7 @@ project:
   output-dir: _site
   resources:
     - CNAME
-
-website:
-  title: "Life of a Gavin"
-  description: "DS Journey + Yaps"
   
-
-  navbar:
-    left:
-      - text: "Home"
-        href: index.qmd
-
-      - text: "About"
-        href: about/about.qmd
-
-      - text: "Photos"
-        href: photos/photos.qmd
-
-      - text: "Projects"
-        href:  projects/projects.qmd
-
-      - text: "Books"
-        href: books/books.qmd
-
-      - text: "DS/ML/Stats"
-        href: technical/technical.qmd
-
-      - text: "Yaps"
-        href: yaps/yaps.qmd
-
 format:
   html:
     theme:
