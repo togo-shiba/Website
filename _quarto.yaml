@@ -13,7 +13,7 @@ website:
       - text: "Projects"
         href: projects/projects.qmd
       - text: "Books"
-        href: books/book-gallery.ejs
+        href: books/books.qmd
       - text: "DS/ML/Stats"
         href: technical/technical.qmd
       - text: "Yaps"
