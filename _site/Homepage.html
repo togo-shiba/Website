@@ -242,6 +242,7 @@ A LITTLE BIT OF EVERYTHING
 
 </div>
 </section>
+</div>
 <section id="books" class="level3 home-section">
 <h3 class="anchored" data-anchor-id="books"><a href="./books/books.html">Books 📖</a></h3>
 <p>Books I’ve read, books I’m reading, and thoughts worth keeping.</p>
@@ -363,11 +364,9 @@ A LITTLE BIT OF EVERYTHING
 </div>
 </div>
 <script src="./scripts/homepage-photos.js"></script>
-<script src="./scripts/homepage.js"></script>
 
 
 
-</div>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -443,7 +442,7 @@ A LITTLE BIT OF EVERYTHING
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/gavin-lee\.com");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
