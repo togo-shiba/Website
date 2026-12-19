@@ -1,8 +1,8 @@
 website:
-  title: "Life of a Gavin"
+  title: "Home"
 
   navbar:
-    title: "Life of a Gavin"
+    title: "Home"
     title-href: Homepage.qmd
 
     left:
@@ -17,7 +17,7 @@ website:
       - text: "DS/ML/Stats"
         href: technical/technical.qmd
       - text: "Yaps"
-        href: yaps/index.qmd
+        href: yaps/yaps.qmd
 
 project:
   type: website
