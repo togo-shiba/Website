@@ -1,0 +1,40 @@
+---
+title: "SQL Recap"
+description: "SQL Refresher"
+date: "2026-12-20"
+categories:
+  - Coding
+  - SQL
+---
+
+[**SQL JOINs**]{.underline}
+    
+* LEFT JOIN - All rows from the left table, plus matching rows from the right table
+* RIGHT JOIN - All rows from the right table, plus matching rows from the left table.
+* INNER JOIN - Returns only rows that exist in both tables.
+* FULL OUTER JOIN - All rows from both tables, whether they match or not.
+* CROSS JOIN - Combines every row from one table with every row from another table.
+* UNION ALL - Stacks the rows of one query underneath the other.
+
+[**SQL Partitions**]{.underline}
+
+* RANK() - Assigns a ranking to each row based on a specified ordering. [1,1,3,4,5]
+* ROW_NUMBER() - Assigns a unique sequential number to every row. [1,2,3,4,5]
+* DENSE_ROWS() - Similar to rank, but doesn't skip ranking numbers after ties. [1,1,2,3,4]
+* LAG() - Value from a previous row.
+* LEAD() - Value from following row
+* ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+* ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW - Calculates a cumulative sum.
+* ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING - Calculates an average using the previous row, current row, and next row.
+
+[**SQL Dates**]{.underline}
+
+* TO_CHAR('date', 'Mon-YYYY') - options [YYYY, YY, MM, Mon, Month, DD, Day, HH24, MI]
+* date <= 'YYYY-MM-DD 23:59:59'
+* EXTRACT(YEAR, QUARTER, MONTH, WEEK, DOW, DAY, HOUR, MINUTE) [*Best for date component*]{.underline}
+* date + INTERVAL '7 Days'
+* Current_DATE - today's date
+* NOW() -  current date and time
+* DATE_TRUNC(year, hour, quarter, month, day, week) - Rounds a timestamp down to the the beginning of a specificed time period, ex. DATE_TRUNC('month', order_date),  2026-12-05 -> 2026-12-01  [*Best for timestamp*]{.underline}
+* CAST(order_date AS DATE) or order_date::DATE, 2026-12-20 14:35:10 -> 2026-12-20
+* AGE() - Calculates interval between dates

@@ -24,6 +24,7 @@
   {
     "listing": "/technical/technical.html",
     "items": [
+      "/technical/resources/SQL Refresher.html",
       "/technical/resources/P-Value.html"
     ]
   }
