@@ -1,6 +1,6 @@
 ---
 title: "SQL Recap"
-description: "SQL Refresher"
+description: "PostgreSQL"
 date: "2026-12-20"
 categories:
   - Coding
