@@ -7,25 +7,46 @@
     "text": "This is for testing purposes to see how it does so far"
   },
   {
-    "objectID": "technical/technical.html",
-    "href": "technical/technical.html",
-    "title": "DS / ML / Stats",
+    "objectID": "technical/resources/Pandas.html",
+    "href": "technical/resources/Pandas.html",
+    "title": "Pandas",
     "section": "",
-    "text": "SQL Recap\n\n\n\nCoding\n\nSQL\n\n\n\nSQL Refresher\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nUnderstanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Pandas"
   },
   {
-    "objectID": "yaps/yaps.html",
-    "href": "yaps/yaps.html",
+    "objectID": "Site_creation.html",
+    "href": "Site_creation.html",
+    "title": "Home",
+    "section": "",
+    "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
+  },
+  {
+    "objectID": "books/book-gallery.ejs.html",
+    "href": "books/book-gallery.ejs.html",
+    "title": "Home",
+    "section": "",
+    "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
+  },
+  {
+    "objectID": "books/resources/Getting_to_yes.html",
+    "href": "books/resources/Getting_to_yes.html",
+    "title": "Getting to Yes: Negotiating Agreement Without Giving In",
+    "section": "",
+    "text": "Review (11/22/2026)\nTLDR:\n\nPeople first in everything\nUnderstand my BANTA (Best Alternative to a Negotiated Agreement) in any situation\nSeparate the person from the interest, work together towards solving the problem\nGive multiple options as solutions\nHave a fair metric to determine success\n\nOkay, so I just finished reading the book and I wanted to write down my takeaways before I forget, but also to recap the most important things I learned + reiterate it in my mind for better retention.\nThe book was honestly okay - good range, it didn’t WHOA me as much as I expected, given it was on the MFM podcast. I’m happy I read it though and I got the book, since it was cheap, got me back into reading, and did provide some helpful info. Now let’s dive into the content. I did some earlier analysis about it, but the goal of writing this is more of a synopsis.\nSo the idea of principled negotiation is basically a fair way of negotiating with someone where you aren’t aiming to take advantage of someone or be taken advantage of. While I didn’t agree with some of the content or thought it a bit more simplistic then it is in the real world - they had some tidbits that I thought were very helpful and the reiteration was important. The book goes as far as to acknowledge it themself, when they mentioned that a lot of what is being said is things we would already know and actions that we might be taking and not realizing already.\nWith that said let’s focus on the approach and key concepts to remember while applying the principles of the book.\nIt’s best to establish relationships before any negotiation - LEGIT WILL gave me this advice too!!!!\nAlways start with the person, ideally build a relationship prior, but if not, in the moment. It could be informal, find similarities (shared hobbies, college, interests, motivations, etc.), formal (working under the same person). Understand their background, identity, and reputation, it doesn’t have to be SUPER deep, just enough so I better understand who they are, how to best communicate with them, how they operate, how they view themself. I remember a friend once mentioned that people like talking about themselves, some psychological thing I heard once is that people like hearing their names, and most recently in a MFM episode today it mentions physical touch and similarities create bonds. An odd trait about myself is that I find random things fascinating, so I’m generally naturally inclined to ask people lots of questions about themseleves, which is kind of nice.\nPrior to this next step - I should consider my BANTA (Best Alternative to a Negotiated Agreement) - what would I do if I walk away? Consider all possibilities - funny enough I kind of did this when I was “negotiating” the scenario of leaving a FT for the internship and if I didn’t get the return offer. The importance of this is a clear understanding of how to compare the negotiation against something. Therefore, relative to what can be considered a bottom, is it above or below.\nAnalyze/Plan/Discuss\nFrom there, branch into the interest (problem), define the problem from my pov first, understand what I hope to address, what are symptoms/causes of the problems, what concerns/fears are in my head about the issue, how these can be reconciled, and try not to bring up the past (you promised x, and failed), but maybe something like (one of our concerns is the inability to meet x, so here’s a way to approach it). It’s probably easier to see it from my perspective first.\nThen see it from their point of view, what concerns do they have, how do they view the problem, do we even have the same problem, what are they hoping to achieve, and what are their fears about me or the issue.\nDuring the discussion, I need to listen, these are assumptions I’m making prior to contact, as we get more situated it’s important to understand how they’re thinking, what concerns they may have, most importantly I need to LISTEN - reiterate what they say, ask for clarification about what they’re saying, and recap (so if I’m understanding you correctly, you’re issues/concerns/goals are these … .etc.) Then don’t force a decision there, be willing to postpone it, especially if it’s important. I understand your point of view, I don’t want to be rash, so I want to take a step back to brainstorm some possibilities and thoughts with you about this. The goal is a fair/mutually beneficial outcome for both of us. Make tentative agreements, that aren’t promises, “at this time I’m thinking of x … however, I don’t want to commit to anything rashly, let’s take some time”\nKeep These in Mind!!!\nMake commitments and do actions that I can do, therefore, it establishes reliability/trustworthiness.\nConsider the low hanging fruits, what could be easy for me, but huge for them - little goes a long way\nGive them recognition!!!\nTarget a person, not an org to get things going\nUnderstand their identity (what they can and can’t walk away with), their goals (what they’re aiming to accomplish), and their values (what they look for, appreciate, etc.)\nAmazon VP on Ryan’s show - Whoever speaks first gets the credit, if you can’t speak first, add-on say what you learned, did, and took away from all of it\nAlways listen to what they’re saying, reiterate it in a way to ensure that they’re heard and my understanding is proper, and continue on from there\nIf they react in an emotional way, don’t reciprocate.\nIf I have time in advance Plan - Figure out what they want Analyze - Consider the different possibilities to resolve or create a solution Discuss - allow their direct input, if THEY contribute to it, buyoff is easier to get\nWorking Together Towards the Common Goal\nREMEMBER IT’S A GROUP EFFORT - Despite our different objectives, there are shared interests\nIdentify the Problem, Consider the causes/symptoms, propose different solutions, iterate\nIt’s also possible to fracture a problem into subcomponents, we don’t need all the answers at once\nWhen brainstorming - set specific ground rules, individuals you want involved, and a coordinator\nThink about solutions from multiple perspectives, don’t limit myself to one background, take a bunch of different angles at the problem to try to find a solution"
+  },
+  {
+    "objectID": "about/about.html",
+    "href": "about/about.html",
+    "title": "Home",
+    "section": "",
+    "text": "For rendering purposes, testing out if my changes were committed well"
+  },
+  {
+    "objectID": "projects/projects.html",
+    "href": "projects/projects.html",
     "title": "Home",
     "section": "",
     "text": "For rendering purposes"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "\nHello!\n",
-    "section": "",
-    "text": "This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.\n\n\nNot the most exciting life, but hopefully a fulfilling one 😛\n\n\n\n\n\n\nEXPLORE\n\n\nAbout\nPhotography\nProjects\nBooks\nDS/ML/Stats\nYaps\n\n\n\n\n\nA LITTLE BIT OF EVERYTHING\n\n\nPhotography 📸\nA collection of places, moments, and memories captured along the way.\n\n\n\n\n\n\n\n\n\nBooks 📖\nBooks I’ve read, books I’m reading, and thoughts worth keeping.\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Getting to Yes: Negotiating Agreement Without Giving In\n\n      \n        Roger Fisher and William Ury\n      \n\n      \n        ★ 3.75 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items\n\n\n\nProjects 💻\nThings I’ve built, experiments I’ve worked on, and ideas I’ve explored.\n\n\nCurrently Exploring 🧠\nData science, machine learning, statistics, visualization, and whatever else happens to be interesting.\n\n\nYaps 🗣️\nRandom thoughts, life lessons, observations, and occasional ramblings."
   },
   {
     "objectID": "books/books.html",
@@ -56,39 +77,25 @@
     "text": "Will Read 👀\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items"
   },
   {
-    "objectID": "projects/projects.html",
-    "href": "projects/projects.html",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "\nHello!\n",
+    "section": "",
+    "text": "This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.\n\n\nNot the most exciting life, but hopefully a fulfilling one 😛\n\n\n\n\n\n\nEXPLORE\n\n\nAbout\nPhotography\nProjects\nBooks\nDS/ML/Stats\nYaps\n\n\n\n\n\nA LITTLE BIT OF EVERYTHING\n\n\nPhotography 📸\nA collection of places, moments, and memories captured along the way.\n\n\n\n\n\n\n\n\n\nBooks 📖\nBooks I’ve read, books I’m reading, and thoughts worth keeping.\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Getting to Yes: Negotiating Agreement Without Giving In\n\n      \n        Roger Fisher and William Ury\n      \n\n      \n        ★ 3.75 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items\n\n\n\nProjects 💻\nThings I’ve built, experiments I’ve worked on, and ideas I’ve explored.\n\n\nCurrently Exploring 🧠\nData science, machine learning, statistics, visualization, and whatever else happens to be interesting.\n\n\nYaps 🗣️\nRandom thoughts, life lessons, observations, and occasional ramblings."
+  },
+  {
+    "objectID": "yaps/yaps.html",
+    "href": "yaps/yaps.html",
     "title": "Home",
     "section": "",
     "text": "For rendering purposes"
   },
   {
-    "objectID": "about/about.html",
-    "href": "about/about.html",
-    "title": "Home",
+    "objectID": "technical/technical.html",
+    "href": "technical/technical.html",
+    "title": "DS / ML / Stats",
     "section": "",
-    "text": "For rendering purposes, testing out if my changes were committed well"
-  },
-  {
-    "objectID": "books/resources/Getting_to_yes.html",
-    "href": "books/resources/Getting_to_yes.html",
-    "title": "Getting to Yes: Negotiating Agreement Without Giving In",
-    "section": "",
-    "text": "Review (11/22/2026)\nTLDR:\n\nPeople first in everything\nUnderstand my BANTA (Best Alternative to a Negotiated Agreement) in any situation\nSeparate the person from the interest, work together towards solving the problem\nGive multiple options as solutions\nHave a fair metric to determine success\n\nOkay, so I just finished reading the book and I wanted to write down my takeaways before I forget, but also to recap the most important things I learned + reiterate it in my mind for better retention.\nThe book was honestly okay - good range, it didn’t WHOA me as much as I expected, given it was on the MFM podcast. I’m happy I read it though and I got the book, since it was cheap, got me back into reading, and did provide some helpful info. Now let’s dive into the content. I did some earlier analysis about it, but the goal of writing this is more of a synopsis.\nSo the idea of principled negotiation is basically a fair way of negotiating with someone where you aren’t aiming to take advantage of someone or be taken advantage of. While I didn’t agree with some of the content or thought it a bit more simplistic then it is in the real world - they had some tidbits that I thought were very helpful and the reiteration was important. The book goes as far as to acknowledge it themself, when they mentioned that a lot of what is being said is things we would already know and actions that we might be taking and not realizing already.\nWith that said let’s focus on the approach and key concepts to remember while applying the principles of the book.\nIt’s best to establish relationships before any negotiation - LEGIT WILL gave me this advice too!!!!\nAlways start with the person, ideally build a relationship prior, but if not, in the moment. It could be informal, find similarities (shared hobbies, college, interests, motivations, etc.), formal (working under the same person). Understand their background, identity, and reputation, it doesn’t have to be SUPER deep, just enough so I better understand who they are, how to best communicate with them, how they operate, how they view themself. I remember a friend once mentioned that people like talking about themselves, some psychological thing I heard once is that people like hearing their names, and most recently in a MFM episode today it mentions physical touch and similarities create bonds. An odd trait about myself is that I find random things fascinating, so I’m generally naturally inclined to ask people lots of questions about themseleves, which is kind of nice.\nPrior to this next step - I should consider my BANTA (Best Alternative to a Negotiated Agreement) - what would I do if I walk away? Consider all possibilities - funny enough I kind of did this when I was “negotiating” the scenario of leaving a FT for the internship and if I didn’t get the return offer. The importance of this is a clear understanding of how to compare the negotiation against something. Therefore, relative to what can be considered a bottom, is it above or below.\nAnalyze/Plan/Discuss\nFrom there, branch into the interest (problem), define the problem from my pov first, understand what I hope to address, what are symptoms/causes of the problems, what concerns/fears are in my head about the issue, how these can be reconciled, and try not to bring up the past (you promised x, and failed), but maybe something like (one of our concerns is the inability to meet x, so here’s a way to approach it). It’s probably easier to see it from my perspective first.\nThen see it from their point of view, what concerns do they have, how do they view the problem, do we even have the same problem, what are they hoping to achieve, and what are their fears about me or the issue.\nDuring the discussion, I need to listen, these are assumptions I’m making prior to contact, as we get more situated it’s important to understand how they’re thinking, what concerns they may have, most importantly I need to LISTEN - reiterate what they say, ask for clarification about what they’re saying, and recap (so if I’m understanding you correctly, you’re issues/concerns/goals are these … .etc.) Then don’t force a decision there, be willing to postpone it, especially if it’s important. I understand your point of view, I don’t want to be rash, so I want to take a step back to brainstorm some possibilities and thoughts with you about this. The goal is a fair/mutually beneficial outcome for both of us. Make tentative agreements, that aren’t promises, “at this time I’m thinking of x … however, I don’t want to commit to anything rashly, let’s take some time”\nKeep These in Mind!!!\nMake commitments and do actions that I can do, therefore, it establishes reliability/trustworthiness.\nConsider the low hanging fruits, what could be easy for me, but huge for them - little goes a long way\nGive them recognition!!!\nTarget a person, not an org to get things going\nUnderstand their identity (what they can and can’t walk away with), their goals (what they’re aiming to accomplish), and their values (what they look for, appreciate, etc.)\nAmazon VP on Ryan’s show - Whoever speaks first gets the credit, if you can’t speak first, add-on say what you learned, did, and took away from all of it\nAlways listen to what they’re saying, reiterate it in a way to ensure that they’re heard and my understanding is proper, and continue on from there\nIf they react in an emotional way, don’t reciprocate.\nIf I have time in advance Plan - Figure out what they want Analyze - Consider the different possibilities to resolve or create a solution Discuss - allow their direct input, if THEY contribute to it, buyoff is easier to get\nWorking Together Towards the Common Goal\nREMEMBER IT’S A GROUP EFFORT - Despite our different objectives, there are shared interests\nIdentify the Problem, Consider the causes/symptoms, propose different solutions, iterate\nIt’s also possible to fracture a problem into subcomponents, we don’t need all the answers at once\nWhen brainstorming - set specific ground rules, individuals you want involved, and a coordinator\nThink about solutions from multiple perspectives, don’t limit myself to one background, take a bunch of different angles at the problem to try to find a solution"
-  },
-  {
-    "objectID": "books/book-gallery.ejs.html",
-    "href": "books/book-gallery.ejs.html",
-    "title": "Home",
-    "section": "",
-    "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
-  },
-  {
-    "objectID": "Site_creation.html",
-    "href": "Site_creation.html",
-    "title": "Home",
-    "section": "",
-    "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
+    "text": "Pandas\n\n\n\nCoding\n\nPython\n\n\n\nPython Pandas Import\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nSQL Recap\n\n\n\nCoding\n\nSQL\n\n\n\nPostgreSQL\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nUnderstanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "technical/resources/SQL Refresher.html",

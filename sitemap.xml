@@ -5,67 +5,71 @@
     <lastmod>2026-12-17T01:09:19.595Z</lastmod>
   </url>
   <url>
-    <loc>https://gavin-lee.com/technical/technical.html</loc>
-    <lastmod>2026-12-17T01:09:15.575Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/yaps/yaps.html</loc>
-    <lastmod>2026-12-13T20:53:52.974Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/index.html</loc>
-    <lastmod>2026-12-19T22:21:52.995Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/resources/Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython.html</loc>
-    <lastmod>2026-12-17T03:05:59.170Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/resources/Trustworthy Online Controlled Experiments.html</loc>
-    <lastmod>2026-12-19T05:44:52.236Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/resources/High Output Management.html</loc>
-    <lastmod>2026-12-17T03:04:26.843Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/books.html</loc>
-    <lastmod>2026-12-17T01:43:27.311Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/projects/projects.html</loc>
-    <lastmod>2026-12-15T18:42:52.930Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/about/about.html</loc>
-    <lastmod>2026-12-13T21:04:39.037Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/resources/Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking.html</loc>
-    <lastmod>2026-12-17T03:14:31.640Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/resources/Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data.html</loc>
-    <lastmod>2026-12-17T03:12:45.180Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/resources/Getting_to_yes.html</loc>
-    <lastmod>2026-12-19T04:46:15.637Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/books/book-gallery.ejs.html</loc>
-    <lastmod>2026-12-17T01:36:40.304Z</lastmod>
-  </url>
-  <url>
-    <loc>https://gavin-lee.com/Site_creation.html</loc>
-    <lastmod>2026-12-15T19:53:57.223Z</lastmod>
+    <loc>https://gavin-lee.com/technical/resources/Pandas.html</loc>
+    <lastmod>2026-12-20T18:30:31.751Z</lastmod>
   </url>
   <url>
     <loc>https://gavin-lee.com/photos/photos.html</loc>
     <lastmod>2026-12-19T22:17:26.825Z</lastmod>
   </url>
   <url>
+    <loc>https://gavin-lee.com/Site_creation.html</loc>
+    <lastmod>2026-12-15T19:53:57.223Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/book-gallery.ejs.html</loc>
+    <lastmod>2026-12-17T01:36:40.304Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/resources/Getting_to_yes.html</loc>
+    <lastmod>2026-12-19T04:46:15.637Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/resources/Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data.html</loc>
+    <lastmod>2026-12-17T03:12:45.180Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/resources/Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking.html</loc>
+    <lastmod>2026-12-17T03:14:31.640Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/about/about.html</loc>
+    <lastmod>2026-12-13T21:04:39.037Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/projects/projects.html</loc>
+    <lastmod>2026-12-15T18:42:52.930Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/books.html</loc>
+    <lastmod>2026-12-17T01:43:27.311Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/resources/High Output Management.html</loc>
+    <lastmod>2026-12-17T03:04:26.843Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/resources/Trustworthy Online Controlled Experiments.html</loc>
+    <lastmod>2026-12-19T05:44:52.236Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/books/resources/Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython.html</loc>
+    <lastmod>2026-12-17T03:05:59.170Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/index.html</loc>
+    <lastmod>2026-12-19T22:21:52.995Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/yaps/yaps.html</loc>
+    <lastmod>2026-12-13T20:53:52.974Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gavin-lee.com/technical/technical.html</loc>
+    <lastmod>2026-12-17T01:09:15.575Z</lastmod>
+  </url>
+  <url>
     <loc>https://gavin-lee.com/technical/resources/SQL Refresher.html</loc>
-    <lastmod>2026-12-20T18:22:11.526Z</lastmod>
+    <lastmod>2026-12-20T18:28:20.817Z</lastmod>
   </url>
 </urlset>
