@@ -1,9 +1,13 @@
 [
   {
-    "listing": "/technical/technical.html",
+    "listing": "/books/books.html",
     "items": [
-      "/technical/resources/SQL Refresher.html",
-      "/technical/resources/P-Value.html"
+      "/books/resources/Getting_to_yes.html",
+      "/books/resources/Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython.html",
+      "/books/resources/Trustworthy Online Controlled Experiments.html",
+      "/books/resources/Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking.html",
+      "/books/resources/High Output Management.html",
+      "/books/resources/Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data.html"
     ]
   },
   {
@@ -18,14 +22,18 @@
     ]
   },
   {
-    "listing": "/books/books.html",
+    "listing": "/technical/technical.html",
     "items": [
-      "/books/resources/Getting_to_yes.html",
-      "/books/resources/Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython.html",
-      "/books/resources/Trustworthy Online Controlled Experiments.html",
-      "/books/resources/Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking.html",
-      "/books/resources/High Output Management.html",
-      "/books/resources/Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data.html"
+      "/technical/resources/Pinterest_1.html",
+      "/technical/resources/Pandas.html",
+      "/technical/resources/SQL Refresher.html",
+      "/technical/resources/P-Value.html"
+    ]
+  },
+  {
+    "listing": "/yaps/yaps.html",
+    "items": [
+      "/yaps/resources/Doomsday.html"
     ]
   }
 ]

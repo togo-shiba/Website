@@ -1,0 +1,10 @@
+---
+title: "Doomsday"
+description: "Calculate any day of the week"
+date: "2026-12-20"
+categories:
+  - Cool
+  - Interesting
+  - Practical
+---
+

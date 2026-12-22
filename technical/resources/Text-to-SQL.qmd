@@ -1,0 +1,13 @@
+---
+title: "How we built Text-to-SQL at Pinterest"
+description: "Pinterest Reading"
+date: "2026-12-21"
+categories:
+  - Cool
+  - Interesting
+  - Practical
+---
+
+[**Text-to-SQL @ Pinterest**](https://medium.com/pinterest-engineering/how-we-built-text-to-sql-at-pinterest-30bad30dabff)
+
+
