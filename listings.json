@@ -1,5 +1,20 @@
 [
   {
+    "listing": "/technical/technical.html",
+    "items": [
+      "/technical/resources/Text-to-SQL.html",
+      "/technical/resources/Pandas.html",
+      "/technical/resources/SQL Refresher.html",
+      "/technical/resources/P-Value.html"
+    ]
+  },
+  {
+    "listing": "/yaps/yaps.html",
+    "items": [
+      "/yaps/resources/Doomsday.html"
+    ]
+  },
+  {
     "listing": "/books/books.html",
     "items": [
       "/books/resources/Getting_to_yes.html",
@@ -19,14 +34,6 @@
       "/books/resources/Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data.html",
       "/books/resources/Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython.html",
       "/books/resources/Trustworthy Online Controlled Experiments.html"
-    ]
-  },
-  {
-    "listing": "/technical/technical.html",
-    "items": [
-      "/technical/resources/Pandas.html",
-      "/technical/resources/SQL Refresher.html",
-      "/technical/resources/P-Value.html"
     ]
   }
 ]
