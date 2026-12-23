@@ -656,12 +656,20 @@ body:has(.home-intro) {
   }
 }
 
-/* Show only Home on mobile */
+/* =========================================
+   MOBILE: SHOW ONLY HOME TAB
+========================================= */
 
-.navbar .navbar-nav .nav-item {
-  display: none !important;
-}
+@media (max-width: 768px) {
 
-.navbar .navbar-nav .nav-item:first-child {
-  display: block !important;
+  /* Hide all navigation items */
+  .navbar .navbar-nav .nav-item {
+    display: none !important;
+  }
+
+  /* Show only the Home navigation item */
+  .navbar .navbar-nav .nav-item:has(a[href="/"]) {
+    display: block !important;
+  }
+
 }
