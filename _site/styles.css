@@ -656,12 +656,105 @@ body:has(.home-intro) {
   }
 }
 
-/* Show only Home on mobile */
+@media (max-width: 768px) {
 
-.navbar .navbar-nav .nav-item {
-  display: none !important;
+  /* Shrink the navbar and center it */
+  .navbar {
+    width: fit-content !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-radius: 50px;
+    padding: 8px 24px !important;
+  }
+
+  .navbar .container,
+  .navbar .container-fluid {
+    width: auto !important;
+    justify-content: center !important;
+  }
+
+  /* Keep the menu visible without a hamburger */
+  .navbar .navbar-toggler {
+    display: none !important;
+  }
+
+  .navbar .navbar-collapse {
+    display: flex !important;
+    flex-grow: 0 !important;
+    justify-content: center;
+  }
+
+.navbar .navbar-nav .nav-item:not(:first-child) {
+    display: none !important;
+  }
+
+  .navbar .navbar-nav {
+    margin: 0 !important;
+  }
+
+  /* Hide the search bar */
+  .navbar form,
+  .navbar [role="search"],
+  .navbar input[type="search"],
+  .navbar .search-bar {
+    display: none !important;
+  }
 }
 
-.navbar .navbar-nav .nav-item:first-child {
-  display: block !important;
-}
+  .fa-search,
+  .fa-magnifying-glass,
+  .bi-search,
+  [class*="search" i] {
+    display: none !important;
+  }
+
+  /* Center the pill on the screen */
+  .navbar {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    margin: 0 !important;
+    min-width: 0 !important;
+    padding: 8px 24px !important;
+  }
+
+  /* Center Home inside the pill */
+  .navbar .container,
+  .navbar .container-fluid,
+  .navbar .navbar-collapse,
+  .navbar .navbar-nav,
+  .navbar .nav-item,
+  .navbar .nav-link {
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    justify-content: center !important;
+    text-align: center;
+  }
+
+  /* Give the pill a set size */
+  .navbar {
+    width: 100px !important;
+    height: 30px !important;
+  }
+
+  /* Let Home position itself against the pill */
+  .navbar .container,
+  .navbar .container-fluid,
+  .navbar .navbar-collapse,
+  .navbar .navbar-nav,
+  .navbar .nav-item {
+    position: static !important;
+    transform: none !important;
+  }
+
+  /* Pin Home to the exact center */
+  .navbar .nav-item:first-child .nav-link {
+    position: absolute !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0 !important;
+    padding: 0 !important;
+    width: max-content;
+  }
