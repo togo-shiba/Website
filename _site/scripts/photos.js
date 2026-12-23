@@ -161,7 +161,7 @@ function getImageRatio(img) {
 // =========================================
 
 function getColumnCount() {
-  if (window.innerWidth <= 768) return 2;
+  if (window.innerWidth <= 768) return 3;
   if (window.innerWidth <= 992) return 4;
   if (window.innerWidth <= 1200) return 5;
 

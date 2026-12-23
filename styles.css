@@ -607,35 +607,6 @@ body:has(.home-intro) {
   }
 }
 
-
-/* =========================================
-   MOBILE PHOTO GALLERY
-========================================= */
-
-@media (max-width: 768px) {
-  .photo-masonry {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    width: 100%;
-  }
-
-  .photo-column {
-    gap: 6px;
-  }
-
-  .photo-item {
-    border-radius: 4px;
-  }
-
-  #photo-gallery {
-    width: 100%;
-    max-width: none;
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-}
-
-
 /* =========================================
    MOBILE HORIZONTAL NAVIGATION
 ========================================= */
@@ -695,11 +666,45 @@ body:has(.home-intro) {
 }
 
 /* =========================================
-   MOBILE PHOTO GALLERY - LARGER DISPLAY
+   RESPONSIVE PINTEREST PHOTO GALLERY
 ========================================= */
 
-@media (max-width: 768px) {
+.photo-masonry {
+  display: grid;
+  width: 100%;
+  align-items: start;
+  gap: 10px;
+}
 
+.photo-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.photo-item {
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.photo-item img:hover {
+  transform: scale(1.025);
+  opacity: 0.9;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
   #quarto-content,
   main.content {
     padding-left: 6px !important;
@@ -714,24 +719,14 @@ body:has(.home-intro) {
   }
 
   .photo-masonry {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 5px !important;
-    width: 100% !important;
+    gap: 6px;
   }
 
   .photo-column {
-    gap: 5px !important;
-    min-width: 0;
+    gap: 6px;
   }
 
   .photo-item {
-    width: 100% !important;
     border-radius: 4px;
-  }
-
-  .photo-item img {
-    width: 100% !important;
-    height: auto !important;
   }
 }

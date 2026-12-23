@@ -42,7 +42,6 @@ async function fetchPhotos(year = null) {
 
   while (hasMore) {
     const url = new URL(API_URL);
-
     url.searchParams.set("limit", PAGE_SIZE);
 
     if (year) url.searchParams.set("year", year);
@@ -61,7 +60,6 @@ async function fetchPhotos(year = null) {
     }
 
     photos.push(...(data.files || []));
-
     cursor = data.nextCursor;
     hasMore = Boolean(data.hasMore && cursor);
   }
@@ -81,7 +79,6 @@ async function getPhotosForYear(year) {
   }
 
   const photos = await fetchPhotos(year);
-
   yearCache.set(year, photos);
 
   return photos;
@@ -111,7 +108,6 @@ function createPhoto(photo) {
   item.className = "photo-item";
 
   const img = document.createElement("img");
-
   img.src = photo.url;
   img.alt = photo.name || "Gallery photo";
   img.loading = "eager";
@@ -178,7 +174,6 @@ async function populateMasonryGrid(container, photos) {
 
   const columnCount = getColumnCount();
 
-  // Match CSS grid columns to JavaScript column count
   grid.style.gridTemplateColumns =
     `repeat(${columnCount}, minmax(0, 1fr))`;
 
@@ -187,7 +182,6 @@ async function populateMasonryGrid(container, photos) {
 
   for (let i = 0; i < columnCount; i++) {
     const column = document.createElement("div");
-
     column.className = "photo-column";
 
     columns.push(column);
@@ -198,27 +192,33 @@ async function populateMasonryGrid(container, photos) {
 
   container.appendChild(grid);
 
-  const imageTasks = photos.map(async photo => {
-    const item = createPhoto(photo);
-    const img = item.querySelector("img");
+  // Create and load images in their original order
+  const imageResults = await Promise.all(
+    photos.map(async photo => {
+      const item = createPhoto(photo);
+      const img = item.querySelector("img");
+      const result = await getImageRatio(img);
 
-    const result = await getImageRatio(img);
+      return {
+        item,
+        loaded: result.loaded,
+        ratio: result.ratio
+      };
+    })
+  );
 
-    if (!result.loaded) return;
+  // Assign each image to the shortest column
+  for (const result of imageResults) {
+    if (!result.loaded) continue;
 
-    // Find the shortest column
     const shortestIndex = columnHeights.indexOf(
       Math.min(...columnHeights)
     );
 
-    // Place photo into shortest column
-    columns[shortestIndex].appendChild(item);
+    columns[shortestIndex].appendChild(result.item);
 
-    // Update estimated column height
     columnHeights[shortestIndex] += result.ratio;
-  });
-
-  await Promise.all(imageTasks);
+  }
 }
 
 // =========================================
@@ -263,12 +263,9 @@ async function renderYearOverview(gallery) {
   const groupedPhotos = allPhotos.reduce((groups, photo) => {
     const year = String(photo.year || "Other");
 
-    if (!groups[year]) {
-      groups[year] = [];
-    }
+    if (!groups[year]) groups[year] = [];
 
     groups[year].push(photo);
-
     return groups;
   }, {});
 
@@ -370,26 +367,20 @@ async function renderYearGallery(gallery, year) {
 
 function navigateToYear(year) {
   const url = new URL(window.location.href);
-
   url.searchParams.set("year", year);
 
   window.history.pushState({}, "", url);
 
-  const gallery = document.getElementById("photo-gallery");
-
-  loadGallery(gallery);
+  loadGallery(document.getElementById("photo-gallery"));
 }
 
 function navigateToOverview() {
   const url = new URL(window.location.href);
-
   url.searchParams.delete("year");
 
   window.history.pushState({}, "", url);
 
-  const gallery = document.getElementById("photo-gallery");
-
-  loadGallery(gallery);
+  loadGallery(document.getElementById("photo-gallery"));
 }
 
 // =========================================
