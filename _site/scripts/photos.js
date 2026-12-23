@@ -6,9 +6,8 @@ const PREVIEW_COUNT = 15;
 let allPhotos = null;
 const yearCache = new Map();
 
-
 // =========================================
-// INITIALIZE PHOTO GALLERY
+// INITIALIZE GALLERY
 // =========================================
 
 function initializePhotoGallery() {
@@ -32,9 +31,8 @@ if (document.readyState === "loading") {
   initializePhotoGallery();
 }
 
-
 // =========================================
-// FETCH PHOTOS FROM CLOUDFLARE WORKER
+// FETCH PHOTOS
 // =========================================
 
 async function fetchPhotos(year = null) {
@@ -47,13 +45,8 @@ async function fetchPhotos(year = null) {
 
     url.searchParams.set("limit", PAGE_SIZE);
 
-    if (year) {
-      url.searchParams.set("year", year);
-    }
-
-    if (cursor) {
-      url.searchParams.set("cursor", cursor);
-    }
+    if (year) url.searchParams.set("year", year);
+    if (cursor) url.searchParams.set("cursor", cursor);
 
     const response = await fetch(url);
 
@@ -76,11 +69,6 @@ async function fetchPhotos(year = null) {
   return photos;
 }
 
-
-// =========================================
-// GET PHOTOS FOR A SPECIFIC YEAR
-// =========================================
-
 async function getPhotosForYear(year) {
   if (allPhotos !== null) {
     return allPhotos.filter(
@@ -99,7 +87,6 @@ async function getPhotosForYear(year) {
   return photos;
 }
 
-
 // =========================================
 // RANDOM PHOTO SELECTION
 // =========================================
@@ -109,16 +96,11 @@ function getRandomPhotos(photos, count) {
 
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-
-    [shuffled[i], shuffled[j]] = [
-      shuffled[j],
-      shuffled[i]
-    ];
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
 
   return shuffled.slice(0, count);
 }
-
 
 // =========================================
 // CREATE PHOTO ELEMENT
@@ -132,7 +114,6 @@ function createPhoto(photo) {
 
   img.src = photo.url;
   img.alt = photo.name || "Gallery photo";
-
   img.loading = "eager";
   img.decoding = "async";
 
@@ -145,9 +126,8 @@ function createPhoto(photo) {
   return item;
 }
 
-
 // =========================================
-// WAIT FOR IMAGE DIMENSIONS
+// GET IMAGE DIMENSIONS
 // =========================================
 
 function getImageRatio(img) {
@@ -176,9 +156,8 @@ function getImageRatio(img) {
   });
 }
 
-
 // =========================================
-// DETERMINE COLUMN COUNT
+// RESPONSIVE COLUMN COUNT
 // =========================================
 
 function getColumnCount() {
@@ -189,9 +168,8 @@ function getColumnCount() {
   return 6;
 }
 
-
 // =========================================
-// INTELLIGENT MASONRY LAYOUT
+// PINTEREST-STYLE MASONRY GRID
 // =========================================
 
 async function populateMasonryGrid(container, photos) {
@@ -200,10 +178,13 @@ async function populateMasonryGrid(container, photos) {
 
   const columnCount = getColumnCount();
 
+  // Match CSS grid columns to JavaScript column count
+  grid.style.gridTemplateColumns =
+    `repeat(${columnCount}, minmax(0, 1fr))`;
+
   const columns = [];
   const columnHeights = [];
 
-  // Create the columns.
   for (let i = 0; i < columnCount; i++) {
     const column = document.createElement("div");
 
@@ -215,37 +196,33 @@ async function populateMasonryGrid(container, photos) {
     grid.appendChild(column);
   }
 
-  // Add the grid to the page.
   container.appendChild(grid);
 
-  // Load each image and place it in the shortest column.
   const imageTasks = photos.map(async photo => {
     const item = createPhoto(photo);
     const img = item.querySelector("img");
 
     const result = await getImageRatio(img);
 
-    // Skip images that failed to load.
     if (!result.loaded) return;
 
-    // Find the column with the least accumulated height.
+    // Find the shortest column
     const shortestIndex = columnHeights.indexOf(
       Math.min(...columnHeights)
     );
 
-    // Add the image to that column.
+    // Place photo into shortest column
     columns[shortestIndex].appendChild(item);
 
-    // Track its relative height.
+    // Update estimated column height
     columnHeights[shortestIndex] += result.ratio;
   });
 
   await Promise.all(imageTasks);
 }
 
-
 // =========================================
-// MAIN GALLERY ROUTER
+// LOAD GALLERY
 // =========================================
 
 async function loadGallery(gallery) {
@@ -264,14 +241,10 @@ async function loadGallery(gallery) {
   } catch (error) {
     console.error("Photo gallery error:", error);
 
-    gallery.innerHTML = `
-      <p class="gallery-error">
-        Unable to load photos. Please try again later.
-      </p>
-    `;
+    gallery.innerHTML =
+      '<p class="gallery-error">Unable to load photos. Please try again later.</p>';
   }
 }
-
 
 // =========================================
 // YEAR OVERVIEW
@@ -287,7 +260,6 @@ async function renderYearOverview(gallery) {
     return;
   }
 
-  // Group photos by year automatically.
   const groupedPhotos = allPhotos.reduce((groups, photo) => {
     const year = String(photo.year || "Other");
 
@@ -306,7 +278,6 @@ async function renderYearOverview(gallery) {
 
   gallery.replaceChildren();
 
-  // Create a section for every year.
   for (const year of years) {
     const section = document.createElement("section");
     section.className = "photo-year-preview";
@@ -329,7 +300,6 @@ async function renderYearOverview(gallery) {
       PREVIEW_COUNT
     );
 
-    // Create the masonry preview.
     await populateMasonryGrid(section, previewPhotos);
 
     const viewAll = document.createElement("a");
@@ -349,7 +319,6 @@ async function renderYearOverview(gallery) {
     gallery.appendChild(section);
   }
 }
-
 
 // =========================================
 // FULL YEAR GALLERY
@@ -392,13 +361,11 @@ async function renderYearGallery(gallery, year) {
 
   gallery.appendChild(section);
 
-  // Use the same masonry layout as the year overview.
   await populateMasonryGrid(section, photos);
 }
 
-
 // =========================================
-// PAGE NAVIGATION
+// NAVIGATION
 // =========================================
 
 function navigateToYear(year) {
@@ -413,7 +380,6 @@ function navigateToYear(year) {
   loadGallery(gallery);
 }
 
-
 function navigateToOverview() {
   const url = new URL(window.location.href);
 
@@ -425,7 +391,6 @@ function navigateToOverview() {
 
   loadGallery(gallery);
 }
-
 
 // =========================================
 // LIGHTBOX
@@ -441,8 +406,7 @@ function openLightbox(imageUrl, altText) {
     lightbox.className = "photo-lightbox";
 
     lightbox.innerHTML = `
-      <button class="lightbox-close"
-        aria-label="Close">&times;</button>
+      <button class="lightbox-close" aria-label="Close">&times;</button>
       <img class="lightbox-image" alt="">
     `;
 
