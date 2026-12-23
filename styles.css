@@ -82,24 +82,29 @@
 
 
 /* =========================================
-   FLOATING NAVIGATION
+   FLOATING WARM NEUTRAL NAVIGATION
 ========================================= */
 
 .navbar {
   position: fixed !important;
-  top: 35px !important;
+  top: 25px !important;
   left: 50% !important;
+  right: auto !important;
   transform: translateX(-50%) !important;
 
-  width: fit-content;
-  max-width: calc(100% - 24px);
+  width: fit-content !important;
+  max-width: calc(100% - 24px) !important;
 
-  border: 1px solid rgba(128, 128, 128, 0.18);
-  border-radius: 50px;
-  padding: 6px 14px;
+  padding: 6px 12px !important;
+  border: 1px solid #BEB7AB !important;
+  border-radius: 50px !important;
 
-  background: var(--bs-body-bg);
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  background: rgba(232, 229, 223, 0.92) !important;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 5px 20px rgba(57, 53, 47, 0.10);
 
   z-index: 9999;
 
@@ -107,18 +112,15 @@
   visibility: visible;
   pointer-events: auto;
 
-  transition: opacity 0.25s ease, visibility 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-/* HIDE WHEN SCROLLING */
-body.nav-scrolled .navbar,
-body.nav-scrolled #quarto-header {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
+/* Navbar layout */
 
-/* NAVBAR LAYOUT */
 .navbar > .container-fluid {
   justify-content: center;
   padding: 0;
@@ -135,27 +137,38 @@ body.nav-scrolled #quarto-header {
 .navbar .navbar-nav {
   display: flex;
   flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 5px;
 }
 
 .navbar .nav-link {
+  color: #39352F !important;
   font-size: 0.9rem;
   padding: 9px 15px !important;
   border-radius: 30px;
   white-space: nowrap;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
+
+/* Hover and active tabs */
 
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
-  background: rgba(128, 128, 128, 0.12);
+  background: #D6D1C8 !important;
+  color: #39352F !important;
 }
 
+/* Hide when scrolling */
 
-/* =========================================
-   HIDE NAVBAR ON HOMEPAGE ONLY
-========================================= */
+body.nav-scrolled .navbar,
+body.nav-scrolled #quarto-header {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Hide navbar on homepage only */
 
 body:has(.home-intro) .navbar {
   display: none !important;
@@ -163,6 +176,72 @@ body:has(.home-intro) .navbar {
 
 body:has(.home-intro) {
   padding-top: 0 !important;
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    top: 10px !important;
+    left: 8px !important;
+    right: 8px !important;
+    transform: none !important;
+
+    width: auto !important;
+    max-width: none !important;
+
+    padding: 5px 8px !important;
+    border-radius: 30px !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar > .container-fluid {
+    justify-content: flex-start !important;
+    width: max-content !important;
+    min-width: 100%;
+  }
+
+  .navbar .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto !important;
+    flex-grow: 0 !important;
+    overflow: visible !important;
+  }
+
+  .navbar .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 2px !important;
+    width: max-content !important;
+  }
+
+  .navbar .nav-item {
+    flex: 0 0 auto !important;
+  }
+
+  .navbar .nav-link {
+    display: block !important;
+    visibility: visible !important;
+    font-size: 0.78rem !important;
+    padding: 8px 11px !important;
+  }
+
+  .navbar .navbar-toggler {
+    display: none !important;
+  }
 }
 
 
@@ -201,22 +280,8 @@ body:has(.home-intro) {
     width: 100px;
     height: 100px;
   }
-
-  .navbar {
-    top: 10px !important;
-    max-width: calc(100% - 16px);
-    padding: 4px 6px;
-  }
-
-  .navbar .navbar-nav {
-    gap: 0;
-  }
-
-  .navbar .nav-link {
-    font-size: 0.72rem;
-    padding: 8px 9px !important;
-  }
 }
+
 
 /* =========================================
    PHOTO MASONRY GALLERY
@@ -224,10 +289,9 @@ body:has(.home-intro) {
 
 .photo-masonry {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
   width: 100%;
   align-items: start;
+  gap: 10px;
 }
 
 .photo-column {
@@ -305,243 +369,6 @@ body:has(.home-intro) {
 
 
 /* =========================================
-   LIGHTBOX
-========================================= */
-
-.photo-lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.92);
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-}
-
-.photo-lightbox.active {
-  display: flex;
-}
-
-.photo-lightbox .lightbox-image {
-  max-width: 95vw;
-  max-height: 90vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  border: none;
-  background: none;
-  color: white;
-  font-size: 40px;
-  cursor: pointer;
-}
-
-/* =========================================
-   DS LEARNING â€” RESOURCE CARDS
-   ========================================= */
-
-/* Main resource grid */
-.learning-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 30px;
-}
-
-/* Individual card */
-.learning-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 210px;
-  padding: 22px;
-  background: var(--bs-body-bg);
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-radius: 12px;
-  text-decoration: none !important;
-  color: inherit !important;
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-/* Hover effect */
-.learning-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(128, 128, 128, 0.45);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
-}
-
-/* Source type */
-.learning-card-type {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--bs-secondary-color);
-  margin-bottom: 12px;
-}
-
-/* Title */
-.learning-card-title {
-  font-size: 1.2rem;
-  font-weight: 650;
-  line-height: 1.35;
-  margin: 0 0 10px 0;
-  color: var(--bs-body-color);
-}
-
-/* Description */
-.learning-card-description {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--bs-secondary-color);
-  margin: 0;
-}
-
-/* Topic tags */
-.learning-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: auto;
-  padding-top: 20px;
-}
-
-.learning-card-tag {
-  font-size: 0.72rem;
-  padding: 4px 9px;
-  border-radius: 20px;
-  background: rgba(128, 128, 128, 0.10);
-  color: var(--bs-secondary-color);
-}
-
-/* Date */
-.learning-card-date {
-  font-size: 0.75rem;
-  color: var(--bs-secondary-color);
-  margin-top: 14px;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-   ========================================= */
-
-/* Tablet */
-@media (max-width: 992px) {
-  .learning-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 576px) {
-  .learning-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .learning-card {
-    min-height: 180px;
-    padding: 18px;
-  }
-}
-
-
-
-/* =================================
-   BOOK GALLERY
-================================= */
-
-/* Bookshelf Grid */
-.book-gallery {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
-  width: 100%;
-}
-
-/* Individual Book */
-.book-item {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  min-width: 0;
-}
-
-/* Book Cover */
-.book-cover {
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border-radius: 6px;
-}
-
-.book-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.book-item:hover .book-cover img {
-  transform: scale(1.04);
-}
-
-/* Book Information */
-.book-info {
-  padding-top: 10px;
-}
-
-.book-info h3 {
-  font-size: 0.95rem;
-  margin: 0 0 5px;
-  line-height: 1.4;
-}
-
-.book-author {
-  font-size: 0.85rem;
-  color: #777;
-  margin: 0 0 6px;
-}
-
-.book-rating {
-  font-size: 0.85rem;
-  margin: 0 0 6px;
-}
-
-.book-status {
-  font-size: 0.75rem;
-  color: #777;
-}
-
-/* Responsive Layout */
-@media (max-width: 768px) {
-  .book-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-
-@media (max-width: 480px) {
-  .book-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-}
-
-
-/* =========================================
    PHOTO LIGHTBOX
 ========================================= */
 
@@ -590,7 +417,9 @@ body:has(.home-intro) {
 }
 
 /* Mobile lightbox */
+
 @media (max-width: 768px) {
+
   .photo-lightbox {
     padding: 15px;
   }
@@ -607,104 +436,200 @@ body:has(.home-intro) {
   }
 }
 
+
 /* =========================================
-   MOBILE HORIZONTAL NAVIGATION
+   DS LEARNING — RESOURCE CARDS
 ========================================= */
 
-@media (max-width: 768px) {
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
 
-  .navbar {
-    position: fixed !important;
-    top: 10px !important;
-    left: 10px !important;
-    right: 10px !important;
-    width: auto !important;
-    max-width: none !important;
-    transform: none !important;
+.learning-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  padding: 22px;
+  background: var(--bs-body-bg);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 12px;
+  text-decoration: none !important;
+  color: inherit !important;
 
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: flex-start !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
 
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    white-space: nowrap !important;
+.learning-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(128, 128, 128, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
 
-    padding: 10px 14px !important;
-    gap: 8px !important;
+.learning-card-type {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+  margin-bottom: 12px;
+}
 
-    border-radius: 18px !important;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
+.learning-card-title {
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 0 0 10px 0;
+  color: var(--bs-body-color);
+}
 
-  .navbar::-webkit-scrollbar {
-    display: none;
-  }
+.learning-card-description {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--bs-secondary-color);
+  margin: 0;
+}
 
-  .navbar .navbar-nav {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    gap: 8px !important;
-    width: max-content !important;
-  }
+.learning-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 20px;
+}
 
-  .navbar .nav-item {
-    flex: 0 0 auto !important;
-  }
+.learning-card-tag {
+  font-size: 0.72rem;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: rgba(128, 128, 128, 0.10);
+  color: var(--bs-secondary-color);
+}
 
-  .navbar .nav-link {
-    white-space: nowrap !important;
-    padding: 8px 13px !important;
-    font-size: 13px !important;
-  }
+.learning-card-date {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  margin-top: 14px;
+}
 
-  .navbar .navbar-toggler {
-    display: none !important;
+
+/* =========================================
+   LEARNING CARDS RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 992px) {
+  .learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 }
+
+@media (max-width: 576px) {
+
+  .learning-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .learning-card {
+    min-height: 180px;
+    padding: 18px;
+  }
+}
+
+
+/* =========================================
+   BOOK GALLERY
+========================================= */
+
+.book-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+}
+
+.book-item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.book-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.book-item:hover .book-cover img {
+  transform: scale(1.04);
+}
+
+.book-info {
+  padding-top: 10px;
+}
+
+.book-info h3 {
+  font-size: 0.95rem;
+  margin: 0 0 5px;
+  line-height: 1.4;
+}
+
+.book-author {
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0 0 6px;
+}
+
+.book-rating {
+  font-size: 0.85rem;
+  margin: 0 0 6px;
+}
+
+.book-status {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* Responsive book layout */
+
+@media (max-width: 768px) {
+  .book-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
 
 /* =========================================
    RESPONSIVE PINTEREST PHOTO GALLERY
 ========================================= */
 
-.photo-masonry {
-  display: grid;
-  width: 100%;
-  align-items: start;
-  gap: 10px;
-}
-
-.photo-column {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-
-.photo-item {
-  width: 100%;
-  display: block;
-  overflow: hidden;
-  border-radius: 6px;
-}
-
-.photo-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  cursor: zoom-in;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.photo-item img:hover {
-  transform: scale(1.025);
-  opacity: 0.9;
-}
-
-/* Mobile */
 @media (max-width: 768px) {
+
   #quarto-content,
   main.content {
     padding-left: 6px !important;
@@ -728,47 +653,5 @@ body:has(.home-intro) {
 
   .photo-item {
     border-radius: 4px;
-  }
-}
-
-/* =========================================
-   FIX MOBILE NAVIGATION TABS
-========================================= */
-
-@media (max-width: 768px) {
-
-  .navbar {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    width: 100%;
-    overflow: visible !important;
-  }
-
-  .navbar .navbar-collapse {
-    display: flex !important;
-    flex-basis: auto !important;
-    flex-grow: 1 !important;
-    overflow: visible !important;
-  }
-
-  .navbar .navbar-nav {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    gap: 14px;
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    width: 100%;
-  }
-
-  .navbar .nav-item,
-  .navbar .nav-link {
-    display: block !important;
-    visibility: visible !important;
-    white-space: nowrap !important;
-  }
-
-  .navbar .navbar-toggler {
-    display: none !important;
   }
 }
