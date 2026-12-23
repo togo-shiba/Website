@@ -30,7 +30,7 @@
 }
 
 .home-intro-character img {
-  width: 280px;
+  width: 250px;
   height: auto;
   display: block;
 }
@@ -59,8 +59,8 @@
 }
 
 .activity-card img {
-  width: 180px;
-  height: 180px;
+  width: 200px;
+  height: 200px;
   object-fit: contain;
   display: block;
   transition: transform 0.25s ease;
@@ -457,7 +457,6 @@ body:has(.home-intro) {
 
 
 
-
 /* =================================
    BOOK GALLERY
 ================================= */
@@ -605,5 +604,92 @@ body:has(.home-intro) {
     top: 12px;
     right: 18px;
     font-size: 36px;
+  }
+}
+
+
+/* =========================================
+   MOBILE PHOTO GALLERY
+========================================= */
+
+@media (max-width: 768px) {
+  .photo-masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .photo-column {
+    gap: 6px;
+  }
+
+  .photo-item {
+    border-radius: 4px;
+  }
+
+  #photo-gallery {
+    width: 100%;
+    max-width: none;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
+
+
+/* =========================================
+   MOBILE HORIZONTAL NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    position: fixed !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: none !important;
+    transform: none !important;
+
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+
+    padding: 10px 14px !important;
+    gap: 8px !important;
+
+    border-radius: 18px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: max-content !important;
+  }
+
+  .navbar .nav-item {
+    flex: 0 0 auto !important;
+  }
+
+  .navbar .nav-link {
+    white-space: nowrap !important;
+    padding: 8px 13px !important;
+    font-size: 13px !important;
+  }
+
+  .navbar .navbar-toggler {
+    display: none !important;
   }
 }
