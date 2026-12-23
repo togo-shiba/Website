@@ -4,7 +4,7 @@
     "href": "technical/resources/Text-to-SQL.html",
     "title": "How we built Text-to-SQL at Pinterest",
     "section": "",
-    "text": "Text-to-SQL @ Pinterest"
+    "text": "Text-to-SQL @ Pinterest.{underline}"
   },
   {
     "objectID": "technical/resources/SQL Refresher.html",
@@ -18,7 +18,7 @@
     "href": "technical/technical.html",
     "title": "DS / ML / Stats",
     "section": "",
-    "text": "How we built Text-to-SQL at Pinterest\n\n\n\nCool\n\nInteresting\n\nPractical\n\n\n\nPinterest Reading\n\n\n\nDec 21, 2026\n\n\n\n\n\n\n\n\n\n\nPandas\n\n\n\nCoding\n\nPython\n\n\n\nPython Pandas Import\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nSQL Recap\n\n\n\nCoding\n\nSQL\n\n\n\nPostgreSQL\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nUnderstanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "How we built Text-to-SQL at Pinterest\n\n\n\nCool\n\nInteresting\n\nWork\n\n\n\nPinterest Reading\n\n\n\nDec 21, 2026\n\n\n\n\n\n\n\n\n\n\nPandas\n\n\n\nCoding\n\nPython\n\n\n\nPython Pandas Import\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nSQL Recap\n\n\n\nCoding\n\nSQL\n\n\n\nPostgreSQL\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nUnderstanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "yaps/yaps.html",
@@ -30,14 +30,14 @@
   {
     "objectID": "Site_creation.html",
     "href": "Site_creation.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
   },
   {
     "objectID": "books/book-gallery.ejs.html",
     "href": "books/book-gallery.ejs.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
   },
@@ -51,14 +51,14 @@
   {
     "objectID": "about/about.html",
     "href": "about/about.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "For rendering purposes, testing out if my changes were committed well"
   },
   {
     "objectID": "projects/projects.html",
     "href": "projects/projects.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "For rendering purposes"
   },
@@ -95,7 +95,7 @@
     "href": "index.html",
     "title": "\nHello!\n",
     "section": "",
-    "text": "This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.\n\n\nNot the most exciting life, but hopefully a fulfilling one 😛\n\n\n\n\n\n\nEXPLORE\n\n\nAbout\nPhotography\nProjects\nBooks\nDS/ML/Stats\nYaps\n\n\n\n\n\nA LITTLE BIT OF EVERYTHING\n\n\nPhotography 📸\nA collection of places, moments, and memories captured along the way.\n\n\n\n\n\n\n\n\n\nBooks 📖\nBooks I’ve read, books I’m reading, and thoughts worth keeping.\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Getting to Yes: Negotiating Agreement Without Giving In\n\n      \n        Roger Fisher and William Ury\n      \n\n      \n        ★ 3.75 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items\n\n\n\nProjects 💻\nThings I’ve built, experiments I’ve worked on, and ideas I’ve explored.\n\n\nCurrently Exploring 🧠\nData science, machine learning, statistics, visualization, and whatever else happens to be interesting.\n\n\nYaps 🗣️\nRandom thoughts, life lessons, observations, and occasional ramblings."
+    "text": "This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.\n\n\nNot the most exciting life, but hopefully a fulfilling one 😛\n\n\n\n\n  About \n  Photography \n  Projects \n  Exploring \n  Thinking \n  Reading"
   },
   {
     "objectID": "technical/resources/Pandas.html",
