@@ -655,3 +655,13 @@ body:has(.home-intro) {
     border-radius: 4px;
   }
 }
+
+/* Show only Home on mobile */
+
+.navbar .navbar-nav .nav-item {
+  display: none !important;
+}
+
+.navbar .navbar-nav .nav-item:first-child {
+  display: block !important;
+}
