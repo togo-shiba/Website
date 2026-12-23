@@ -1,16 +1,30 @@
-website:
-  title: "Home"
-
-  navbar:
-    title: "Home"
-    title-href: Homepage.qmd
 
 project:
   type: website
   output-dir: _site
   resources:
     - CNAME
-  
+    - scripts/navigation.js
+
+website:
+  title: "Life of a Gavin"
+  navbar:
+    pinned: true
+    collapse: true
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "About"
+        href: about/about.qmd
+      - text: "Photographs"
+        href: photos/photos.qmd
+      - text: "Projects"
+        href: projects/projects.qmd
+      - text: "Books"
+        href: books/books.qmd
+      - text: "Yaps"
+        href: yaps/yaps.qmd
+
 format:
   html:
     theme:
@@ -19,6 +33,7 @@ format:
     toc: false
     smooth-scroll: true
     page-layout: full
+    include-after-body: navigation.html
 
 execute:
   freeze: auto

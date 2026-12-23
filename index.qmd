@@ -1,14 +1,6 @@
 
 ---
 title: ""
-
-listing:
-  - id: homepage-books
-    contents: "books/resources/*.qmd"
-    type: custom
-    template: books/book-gallery.ejs.md
-    sort: "date desc"
-    max-items: 4
 ---
 
 <div class="home-intro">
@@ -18,82 +10,45 @@ listing:
 </div>
 
 <div class="home-intro-text">
-<h1>Hello! </h1>
-<p>This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.</p>
+<h1>Hello!</h1>
+
+<p>This is the life of a Gavin. Where I keep things I'm learning, doing, reading, and thinking about.</p>
+
 <p>Not the most exciting life, but hopefully a fulfilling one 😛</p>
 </div>
 
 </div>
 
-<div class="home-layout">
+<div class="activities-grid">
 
-<div class="home-nav">
+<a class="activity-card" href="about/about.qmd">
+<img src="doodles/celebrating.png" alt="About">
+<span>About</span>
+</a>
 
-<div class="section-label">EXPLORE</div>
+<a class="activity-card" href="photos/photos.qmd">
+<img src="doodles/photography.png" alt="Photography">
+<span>Photography</span>
+</a>
 
-- [About](about/about.qmd)
-- [Photography](photos/photos.qmd)
-- [Projects](projects/projects.qmd)
-- [Books](books/books.qmd)
-- [DS/ML/Stats](technical/technical.qmd)
-- [Yaps](yaps/yaps.qmd)
+<a class="activity-card" href="projects/projects.qmd">
+<img src="doodles/working-at-laptop.png" alt="Projects">
+<span>Projects</span>
+</a>
 
-</div>
+<a class="activity-card" href="technical/technical.qmd">
+<img src="doodles/walking.png" alt="Exploring">
+<span>Exploring</span>
+</a>
 
-<div class="home-content">
+<a class="activity-card" href="yaps/yaps.qmd">
+<img src="doodles/thinking.png" alt="Thinking">
+<span>Thinking</span>
+</a>
 
-<div class="home-section">
-
-<div class="section-label">A LITTLE BIT OF EVERYTHING</div>
-
-### [Photography 📸](photos/photos.qmd)
-
-A collection of places, moments, and memories captured along the way.
-
-<div id="homepage-photo-gallery" class="homepage-photo-grid"></div>
-
-<div class="homepage-photo-link">
-</div>
-
-</div>
-
-<div class="home-section">
-
-### [Books 📖](books/books.qmd)
-
-Books I've read, books I'm reading, and thoughts worth keeping.
-
-::: {#homepage-books}
-:::
+<a class="activity-card" href="books/books.qmd">
+<img src="doodles/reading.png" alt="Reading">
+<span>Reading</span>
+</a>
 
 </div>
-
-<div class="home-section">
-
-### [Projects 💻](projects/projects.qmd)
-
-Things I've built, experiments I've worked on, and ideas I've explored.
-
-</div>
-
-<div class="home-section">
-
-### [Currently Exploring 🧠](technical/technical.qmd)
-
-Data science, machine learning, statistics, visualization, and whatever else happens to be interesting.
-
-</div>
-
-<div class="home-section">
-
-### [Yaps 🗣️](yaps/yaps.qmd)
-
-Random thoughts, life lessons, observations, and occasional ramblings.
-
-</div>
-
-</div>
-
-</div>
-
-<script src="/scripts/homepage-photos.js"></script>

@@ -1,29 +1,43 @@
 [
   {
-    "objectID": "technical/resources/P-Value.html",
-    "href": "technical/resources/P-Value.html",
-    "title": "Understanding P-Values",
+    "objectID": "technical/resources/Text-to-SQL.html",
+    "href": "technical/resources/Text-to-SQL.html",
+    "title": "How we built Text-to-SQL at Pinterest",
     "section": "",
-    "text": "This is for testing purposes to see how it does so far"
+    "text": "Text-to-SQL @ Pinterest.{underline}"
   },
   {
-    "objectID": "technical/resources/Pandas.html",
-    "href": "technical/resources/Pandas.html",
-    "title": "Pandas",
+    "objectID": "technical/resources/SQL Refresher.html",
+    "href": "technical/resources/SQL Refresher.html",
+    "title": "SQL Recap",
     "section": "",
-    "text": "Pandas Employee/Department Merging\n\nnew_df = df1.merge(df2, left_on = ‘col1’, right_on = ‘col2’, how = [‘left’, ‘right’, ‘inner’, ‘outer’] suffixes = (’_df1’, ’_df2’))\nnew_df.groupby(‘col1’).apply(lambda x: x[x[‘col3’] == x[‘col3’].max()])\nnew_df.reset_index(drop = True)\nresults = new_df[[‘col_df1’,‘col_df2’, ‘col3’]]\nresult_df.columns = [‘new_name1’, ‘new_name2’, ‘new_name3’]\n\nPandas Rank Scores\n\ndf1[‘newcol’] = df1[‘score’].rank(method = [‘dense’, ‘average’, ‘min’ = rank, ‘max’, ‘first’ = row_number], ascending = False) dense = 1,2,2,3,4 vs min = 1,2,2,4,5 vs max = 1,3,3,4,5\nresult_df = df1.drop(‘id, axis = 1’.sort_values(by = ‘score’, ascneding = False))\n\nPandas Rearrange Products\n\npd.melt(df, id_vars = ‘col1’, var_name = ‘newcol’, value_name = ‘newcol2’).dropna()\n\nPandas Reminders\n\ndf[df[‘col1’]] == df[df.col1]\npd.melt(df, id_vars = ‘col’, var_name = ‘new_col’, value_name = ‘new_col2’).dropna()"
+    "text": "SQL JOINs\n\nLEFT JOIN - All rows from the left table, plus matching rows from the right table\nRIGHT JOIN - All rows from the right table, plus matching rows from the left table.\nINNER JOIN - Returns only rows that exist in both tables.\nFULL OUTER JOIN - All rows from both tables, whether they match or not.\nCROSS JOIN - Combines every row from one table with every row from another table.\nUNION ALL - Stacks the rows of one query underneath the other.\n\nSQL Partitions\n\nRANK() - Assigns a ranking to each row based on a specified ordering. [1,1,3,4,5]\nROW_NUMBER() - Assigns a unique sequential number to every row. [1,2,3,4,5]\nDENSE_ROWS() - Similar to rank, but doesn’t skip ranking numbers after ties. [1,1,2,3,4]\nLAG() - Value from a previous row.\nLEAD() - Value from following row\nROWS BETWEEN 2 PRECEDING AND CURRENT ROW\nROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW - Calculates a cumulative sum.\nROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING - Calculates an average using the previous row, current row, and next row.\n\nSQL Dates\n\nTO_CHAR(‘date’, ‘Mon-YYYY’) - options [YYYY, YY, MM, Mon, Month, DD, Day, HH24, MI]\ndate &lt;= ‘YYYY-MM-DD 23:59:59’\nEXTRACT(YEAR, QUARTER, MONTH, WEEK, DOW, DAY, HOUR, MINUTE) Best for date component\ndate + INTERVAL ‘7 Days’\nCurrent_DATE - today’s date\nNOW() - current date and time\nDATE_TRUNC(year, hour, quarter, month, day, week) - Rounds a timestamp down to the the beginning of a specificed time period, ex. DATE_TRUNC(‘month’, order_date), 2026-12-05 -&gt; 2026-12-01 Best for timestamp\nCAST(order_date AS DATE) or order_date::DATE, 2026-12-20 14:35:10 -&gt; 2026-12-20\nAGE() - Calculates interval between dates"
+  },
+  {
+    "objectID": "technical/technical.html",
+    "href": "technical/technical.html",
+    "title": "DS / ML / Stats",
+    "section": "",
+    "text": "How we built Text-to-SQL at Pinterest\n\n\n\nCool\n\nInteresting\n\nWork\n\n\n\nPinterest Reading\n\n\n\nDec 21, 2026\n\n\n\n\n\n\n\n\n\n\nPandas\n\n\n\nCoding\n\nPython\n\n\n\nPython Pandas Import\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nSQL Recap\n\n\n\nCoding\n\nSQL\n\n\n\nPostgreSQL\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nUnderstanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "yaps/yaps.html",
+    "href": "yaps/yaps.html",
+    "title": "Yaps",
+    "section": "",
+    "text": "Doomsday\n\n\n\nCool\n\nInteresting\n\nPractical\n\n\n\nCalculate any day of the week\n\n\n\nDec 20, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "Site_creation.html",
     "href": "Site_creation.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "Notes to myself about what I did for each part in case I need to do maintenance:\nPhotos:\nComprised of three components mainly - photos.js, styles.css, and the worker in CloudFlare:\nCloudflare (10GB): code to connect it to the bucket, which sites to allow access to, caching rules, image storage, folder storage:\nPhotos.js\nStyles.css"
   },
   {
     "objectID": "books/book-gallery.ejs.html",
     "href": "books/book-gallery.ejs.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "&lt;% for (const item of items) { %&gt;\n\n  \n\n    \n      \n    \n\n    \n      &lt;%- item.title %&gt;\n\n      &lt;% if (item.author) { %&gt;\n        &lt;%- item.author %&gt;\n      &lt;% } %&gt;\n\n      &lt;% if (item.rating !== undefined && item.rating !== null) { %&gt;\n        ★ &lt;%- item.rating %&gt; / 5\n      &lt;% } %&gt;\n\n      &lt;% if (item.status) { %&gt;\n        &lt;%- item.status %&gt;\n      &lt;% } %&gt;\n    \n\n  \n\n&lt;% } %&gt;"
   },
@@ -37,14 +51,14 @@
   {
     "objectID": "about/about.html",
     "href": "about/about.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "For rendering purposes, testing out if my changes were committed well"
   },
   {
     "objectID": "projects/projects.html",
     "href": "projects/projects.html",
-    "title": "Home",
+    "title": "Life of a Gavin",
     "section": "",
     "text": "For rendering purposes"
   },
@@ -81,41 +95,20 @@
     "href": "index.html",
     "title": "\nHello!\n",
     "section": "",
-    "text": "This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.\n\n\nNot the most exciting life, but hopefully a fulfilling one 😛\n\n\n\n\n\n\nEXPLORE\n\n\nAbout\nPhotography\nProjects\nBooks\nDS/ML/Stats\nYaps\n\n\n\n\n\nA LITTLE BIT OF EVERYTHING\n\n\nPhotography 📸\nA collection of places, moments, and memories captured along the way.\n\n\n\n\n\n\n\n\n\nBooks 📖\nBooks I’ve read, books I’m reading, and thoughts worth keeping.\n\n\n\n  \n\n    \n      \n    \n\n    \n      Data Science for Business: What You Need to Know about Data Mining and Data-Analytic Thinking\n\n      \n         Foster Provost, Tom Fawcett \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Getting to Yes: Negotiating Agreement Without Giving In\n\n      \n        Roger Fisher and William Ury\n      \n\n      \n        ★ 3.75 / 5\n      \n\n      \n        Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      High Output Management\n\n      \n        Andrew S. Grove\n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n  \n\n    \n      \n    \n\n    \n      Persuading with Data: A Guide to Designing, Delivering, and Defending Your Data\n\n      \n        A Miro Kazakoff \n      \n\n      \n        ★ 5 / 5\n      \n\n      \n        Will Read\n      \n    \n\n  \n\n\nNo matching items\n\n\n\nProjects 💻\nThings I’ve built, experiments I’ve worked on, and ideas I’ve explored.\n\n\nCurrently Exploring 🧠\nData science, machine learning, statistics, visualization, and whatever else happens to be interesting.\n\n\nYaps 🗣️\nRandom thoughts, life lessons, observations, and occasional ramblings."
+    "text": "This is the life of a Gavin. Where I keep things I’m learning, doing, reading, and thinking about.\n\n\nNot the most exciting life, but hopefully a fulfilling one 😛\n\n\n\n\n  About \n  Photography \n  Projects \n  Exploring \n  Thinking \n  Reading"
   },
   {
-    "objectID": "yaps/yaps.html",
-    "href": "yaps/yaps.html",
-    "title": "Yaps",
+    "objectID": "technical/resources/Pandas.html",
+    "href": "technical/resources/Pandas.html",
+    "title": "Pandas",
     "section": "",
-    "text": "Doomsday\n\n\n\nCool\n\nInteresting\n\nPractical\n\n\n\nCalculate any day of the week\n\n\n\nDec 20, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Pandas Employee/Department Merging\n\nnew_df = df1.merge(df2, left_on = ‘col1’, right_on = ‘col2’, how = [‘left’, ‘right’, ‘inner’, ‘outer’] suffixes = (’_df1’, ’_df2’))\nnew_df.groupby(‘col1’).apply(lambda x: x[x[‘col3’] == x[‘col3’].max()])\nnew_df.reset_index(drop = True)\nresults = new_df[[‘col_df1’,‘col_df2’, ‘col3’]]\nresult_df.columns = [‘new_name1’, ‘new_name2’, ‘new_name3’]\n\nPandas Rank Scores\n\ndf1[‘newcol’] = df1[‘score’].rank(method = [‘dense’, ‘average’, ‘min’ = rank, ‘max’, ‘first’ = row_number], ascending = False) dense = 1,2,2,3,4 vs min = 1,2,2,4,5 vs max = 1,3,3,4,5\nresult_df = df1.drop(‘id, axis = 1’.sort_values(by = ‘score’, ascneding = False))\n\nPandas Rearrange Products\n\npd.melt(df, id_vars = ‘col1’, var_name = ‘newcol’, value_name = ‘newcol2’).dropna()\n\nPandas Reminders\n\ndf[df[‘col1’]] == df[df.col1]\npd.melt(df, id_vars = ‘col’, var_name = ‘new_col’, value_name = ‘new_col2’).dropna()"
   },
   {
-    "objectID": "technical/technical.html",
-    "href": "technical/technical.html",
-    "title": "DS / ML / Stats",
+    "objectID": "technical/resources/P-Value.html",
+    "href": "technical/resources/P-Value.html",
+    "title": "Understanding P-Values",
     "section": "",
-    "text": "Pinterest Reading\n\n\n\nCool\n\nInteresting\n\nPractical\n\n\n\nExtending Time Series Data Storage to Serve Beyond One Day\n\n\n\nDec 21, 2026\n\n\n\n\n\n\n\n\n\n\nPandas\n\n\n\nCoding\n\nPython\n\n\n\nPython Pandas Import\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nSQL Recap\n\n\n\nCoding\n\nSQL\n\n\n\nPostgreSQL\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\nUnderstanding P-Values\n\n\n\nStatistics\n\nHypothesis Testing\n\n\n\nAn exploration of statistical significance, hypothesis testing, and interpreting p-values.\n\n\n\nDec 16, 2026\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "technical/resources/SQL Refresher.html",
-    "href": "technical/resources/SQL Refresher.html",
-    "title": "SQL Recap",
-    "section": "",
-    "text": "SQL JOINs\n\nLEFT JOIN - All rows from the left table, plus matching rows from the right table\nRIGHT JOIN - All rows from the right table, plus matching rows from the left table.\nINNER JOIN - Returns only rows that exist in both tables.\nFULL OUTER JOIN - All rows from both tables, whether they match or not.\nCROSS JOIN - Combines every row from one table with every row from another table.\nUNION ALL - Stacks the rows of one query underneath the other.\n\nSQL Partitions\n\nRANK() - Assigns a ranking to each row based on a specified ordering. [1,1,3,4,5]\nROW_NUMBER() - Assigns a unique sequential number to every row. [1,2,3,4,5]\nDENSE_ROWS() - Similar to rank, but doesn’t skip ranking numbers after ties. [1,1,2,3,4]\nLAG() - Value from a previous row.\nLEAD() - Value from following row\nROWS BETWEEN 2 PRECEDING AND CURRENT ROW\nROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW - Calculates a cumulative sum.\nROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING - Calculates an average using the previous row, current row, and next row.\n\nSQL Dates\n\nTO_CHAR(‘date’, ‘Mon-YYYY’) - options [YYYY, YY, MM, Mon, Month, DD, Day, HH24, MI]\ndate &lt;= ‘YYYY-MM-DD 23:59:59’\nEXTRACT(YEAR, QUARTER, MONTH, WEEK, DOW, DAY, HOUR, MINUTE) Best for date component\ndate + INTERVAL ‘7 Days’\nCurrent_DATE - today’s date\nNOW() - current date and time\nDATE_TRUNC(year, hour, quarter, month, day, week) - Rounds a timestamp down to the the beginning of a specificed time period, ex. DATE_TRUNC(‘month’, order_date), 2026-12-05 -&gt; 2026-12-01 Best for timestamp\nCAST(order_date AS DATE) or order_date::DATE, 2026-12-20 14:35:10 -&gt; 2026-12-20\nAGE() - Calculates interval between dates"
-  },
-  {
-    "objectID": "yaps/resources/Doomsday.html",
-    "href": "yaps/resources/Doomsday.html",
-    "title": "Pinterest Reading",
-    "section": "",
-    "text": "Goku: Extending Time Series Data Storage to Serve Beyond One Day\n\nO"
-  },
-  {
-    "objectID": "technical/resources/Pinterest_1.html",
-    "href": "technical/resources/Pinterest_1.html",
-    "title": "Pinterest Reading",
-    "section": "",
-    "text": "Goku: Extending Time Series Data Storage to Serve Beyond One Day\nO"
+    "text": "This is for testing purposes to see how it does so far"
   }
 ]
