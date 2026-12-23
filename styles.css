@@ -730,3 +730,45 @@ body:has(.home-intro) {
     border-radius: 4px;
   }
 }
+
+/* =========================================
+   FIX MOBILE NAVIGATION TABS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+    overflow: visible !important;
+  }
+
+  .navbar .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto !important;
+    flex-grow: 1 !important;
+    overflow: visible !important;
+  }
+
+  .navbar .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 14px;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    width: 100%;
+  }
+
+  .navbar .nav-item,
+  .navbar .nav-link {
+    display: block !important;
+    visibility: visible !important;
+    white-space: nowrap !important;
+  }
+
+  .navbar .navbar-toggler {
+    display: none !important;
+  }
+}
