@@ -693,3 +693,45 @@ body:has(.home-intro) {
     display: none !important;
   }
 }
+
+/* =========================================
+   MOBILE PHOTO GALLERY - LARGER DISPLAY
+========================================= */
+
+@media (max-width: 768px) {
+
+  #quarto-content,
+  main.content {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  #photo-gallery {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .photo-masonry {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+
+  .photo-column {
+    gap: 5px !important;
+    min-width: 0;
+  }
+
+  .photo-item {
+    width: 100% !important;
+    border-radius: 4px;
+  }
+
+  .photo-item img {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
