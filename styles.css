@@ -341,3 +341,202 @@ body:has(.home-intro) {
   font-size: 40px;
   cursor: pointer;
 }
+
+/* =========================================
+   DS LEARNING â€” RESOURCE CARDS
+   ========================================= */
+
+/* Main resource grid */
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* Individual card */
+.learning-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  padding: 22px;
+  background: var(--bs-body-bg);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 12px;
+  text-decoration: none !important;
+  color: inherit !important;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Hover effect */
+.learning-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(128, 128, 128, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+/* Source type */
+.learning-card-type {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+  margin-bottom: 12px;
+}
+
+/* Title */
+.learning-card-title {
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 0 0 10px 0;
+  color: var(--bs-body-color);
+}
+
+/* Description */
+.learning-card-description {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--bs-secondary-color);
+  margin: 0;
+}
+
+/* Topic tags */
+.learning-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.learning-card-tag {
+  font-size: 0.72rem;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: rgba(128, 128, 128, 0.10);
+  color: var(--bs-secondary-color);
+}
+
+/* Date */
+.learning-card-date {
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  margin-top: 14px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .learning-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .learning-card {
+    min-height: 180px;
+    padding: 18px;
+  }
+}
+
+
+
+
+/* =================================
+   BOOK GALLERY
+================================= */
+
+/* Bookshelf Grid */
+.book-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+}
+
+/* Individual Book */
+.book-item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+/* Book Cover */
+.book-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.book-item:hover .book-cover img {
+  transform: scale(1.04);
+}
+
+/* Book Information */
+.book-info {
+  padding-top: 10px;
+}
+
+.book-info h3 {
+  font-size: 0.95rem;
+  margin: 0 0 5px;
+  line-height: 1.4;
+}
+
+.book-author {
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0 0 6px;
+}
+
+.book-rating {
+  font-size: 0.85rem;
+  margin: 0 0 6px;
+}
+
+.book-status {
+  font-size: 0.75rem;
+  color: #777;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .book-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
