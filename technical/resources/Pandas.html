@@ -192,10 +192,43 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>pd.melt(df, id_vars = ‘col1’, var_name = ‘newcol’, value_name = ‘newcol2’).dropna()</li>
 </ul>
+<p><u><strong>Pandas Groupbys</strong></u></p>
+<ul>
+<li><p>employees[‘total_time’] = employees[‘col1’] - employees[‘col2’]</p></li>
+<li><p>result_df = employees.groupby([‘emp_id’, ‘event_day’])[‘total_time’].sum().reset_index().sort_values(‘emp_id’)</p></li>
+<li><p>result_df.rename(columns = {‘event_day’:‘day’}, inplace = True)</p></li>
+<li><p>df = teacher.groupby([‘teacher_id’])[‘subject_id’].nunique().reset_index()</p></li>
+<li><p>class_counts = courses.groupby(‘class’)[‘student’].count().reset_index()</p></li>
+<li><p>result = class_counts[class_counts[‘student’] &gt;= 5][[“class”]]</p></li>
+<li><p>df = (activities.drop_duplicates() .groupby(‘sell_date’)[‘product’].agg( num_sold = ‘count’, products = list) .reset_index())</p></li>
+<li><p>df.products = df.products.apply(lambda x: ‘,’.join(sorted(x)))</p></li>
+</ul>
+<p><u><strong>Pandas Keep First One</strong></u></p>
+<ul>
+<li><p>df = activity.sort_values(‘event_date’)</p></li>
+<li><p>df = df.drop_duplicates(subset=‘player_id’, keep = ‘first’)</p></li>
+<li><p>df = df[[‘player_id’, ‘event_date’]]</p></li>
+<li><p>df = df.rename(columns = {‘event_date’: ‘first_login’})</p></li>
+</ul>
 <p><u><strong>Pandas Reminders</strong></u></p>
 <ul>
-<li><p>df[df[‘col1’]] == df[df.col1]</p></li>
+<li><p>df[‘col1’] == df.col1</p></li>
 <li><p>pd.melt(df, id_vars = ‘col’, var_name = ‘new_col’, value_name = ‘new_col2’).dropna()</p></li>
+<li><p>df.value_counts(), looks at how many match it exactly</p></li>
+</ul>
+<p><u><strong>Pandas Start With</strong></u></p>
+<ul>
+<li><p>.shape() - Number of rows and columns</p></li>
+<li><p>.head() - First 5 rows</p></li>
+<li><p>.tail() - Last 5 rows</p></li>
+<li><p>.describe(include = all) Summary statistics (mean, std, min, max, quartiles), has categorical</p></li>
+<li><p>.info() - column names, data types, non-null counts</p></li>
+<li><p>.isna().sum()</p></li>
+<li><p>.nunique() — Number of unique values per column</p></li>
+<li><p>.value_counts() — Frequency of unique values (Series method)</p></li>
+<li><p>.corr() - Correlations</p></li>
+<li><p>.hist() - visualize</p></li>
+<li><p>.values - for dict to count totals</p></li>
 </ul>
 
 
