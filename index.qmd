@@ -10,7 +10,7 @@ title: ""
 </div>
 
 <div class="home-intro-text">
-<h1>My brain, but make it a website...</h1>
+<h1>My brain, but on a website...</h1>
 
 <p>Ta-dah!!! This is the life of a Gavin. Where I keep things I'm learning, doing, reading, and thinking about.</p>
 

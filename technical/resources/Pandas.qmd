@@ -29,9 +29,67 @@ categories:
 
 * pd.melt(df, id_vars = 'col1', var_name = 'newcol', value_name = 'newcol2').dropna()
 
+[**Pandas Groupbys**]{.underline}
+
+* employees['total_time'] = employees['col1'] - employees['col2']
+
+* result_df = employees.groupby(['emp_id', 'event_day'])['total_time'].sum().reset_index().sort_values('emp_id')
+
+* result_df.rename(columns = {'event_day':'day'}, inplace = True)
+
+* df = teacher.groupby(['teacher_id'])['subject_id'].nunique().reset_index()
+
+* class_counts = courses.groupby('class')['student'].count().reset_index()
+
+* result = class_counts[class_counts['student'] >= 5][["class"]]
+
+* df = (activities.drop_duplicates()
+                    .groupby('sell_date')['product'].agg(
+                        num_sold = 'count',
+                        products = list)
+                    .reset_index())
+
+* df.products = df.products.apply(lambda x: ','.join(sorted(x)))
+
+
+[**Pandas Keep First One**]{.underline}
+
+* df = activity.sort_values('event_date')
+
+* df = df.drop_duplicates(subset='player_id', keep = 'first')
+
+* df = df[['player_id', 'event_date']]
+
+* df = df.rename(columns = {'event_date': 'first_login'})
 
 [**Pandas Reminders**]{.underline}
 
-* df[df['col1']] == df[df.col1]
+* df['col1'] == df.col1
 
 * pd.melt(df, id_vars = 'col', var_name = 'new_col', value_name = 'new_col2').dropna()
+
+* df.value_counts(), looks at how many match it exactly
+
+[**Pandas Start With**]{.underline}
+
+* .shape() - Number of rows and columns
+
+* .head() - First 5 rows
+
+* .tail() - Last 5 rows
+
+* .describe(include = all) Summary statistics (mean, std, min, max, quartiles), has categorical
+
+* .info() - column names, data types, non-null counts
+
+* .isna().sum()
+
+* .nunique() — Number of unique values per column
+
+* .value_counts() — Frequency of unique values (Series method)
+
+* .corr() - Correlations
+
+* .hist() - visualize
+
+* .values - for dict to count totals
