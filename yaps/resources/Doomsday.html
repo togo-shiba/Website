@@ -179,7 +179,7 @@ ul.task-list li input[type="checkbox"] {
 <p>This is a pretty cool thing where no matter what date, I can say what day of the week it is.</p>
 <p>I will be candid that I got kind of lazy and only memorized the century anchors for 1800-2100. However, it’s actually possible to calculate any of them with the formula here - <strong>Anchor = (5 × (c mod 4) + 2) mod 7</strong></p>
 <p>For ease those - 1800, is Friday (+5) - 1900, is Wednesday (+3) - 2000, is Tuesday (+2) - 2100, is Sunday (+7)</p>
-<p>Anchor days for each month Leap years is any year where the last two digits are divisiable by 4, for centuries it has to be divisiable by 400</p>
+<p>Anchor days for each month Leap years is any year where the last two digits are divisible by 4, for centuries it has to be divisiable by 400</p>
 <ul>
 <li>01/03 (except leap year 01/04)</li>
 <li>02/28 (except leap year 02/29)</li>
@@ -193,6 +193,30 @@ ul.task-list li input[type="checkbox"] {
 <li>10/10</li>
 <li>11/07</li>
 <li>12/12</li>
+</ul>
+<p>(Take the century anchor + difference of the date and anchor date + (last two digits of the century // 12) + (last two digits of the century mod 12) + ((last two digits of the century mod 12) mod 4)) mod 7</p>
+<p>ex.</p>
+<p>10/12/2020</p>
+<ul>
+<li><ol type="1">
+<li><ul>
+<li><ol start="8" type="1">
+<li><ul>
+<li><ol start="2" type="1">
+<li><ul>
+<li><ol start="2" type="1">
+<li><ul>
+<li><ol start="2" type="1">
+<li>= 15 mod 7, Monday</li>
+</ol></li>
+</ul></li>
+</ol></li>
+</ul></li>
+</ol></li>
+</ul></li>
+</ol></li>
+</ul></li>
+</ol></li>
 </ul>
 
 
