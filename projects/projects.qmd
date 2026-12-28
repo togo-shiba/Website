@@ -1,1 +1,17 @@
-For rendering purposes
+MISSION
+
+
+Skill development - better understand API, scripts, data translation, how to best position context/content, formatting/structure, rules I learned I.e conditions as failsafes, not to do something doesn’t mean it won’t (wording matters significantly), better checkpoints along the way, built with fractures in mind, before not after, better guardrails
+
+RAG
+
+More deterministic processes 
+
+Openclaw (way late on this)
+
+Maybe some kaggle comps?
+
+Website Understanding
+* Fine tune each aspect of the page more as I go along
+* Read through my files - CNAME, _quarto, index + gh stuff
+* quarto publish gh-pages (publishes)
