@@ -26,7 +26,7 @@ title: ""
 <span>About</span>
 </a>
 
-<a class="activity-card" href="/photos/photos.html">
+<a class="activity-card" href="/photos/photos.qmd">
   <img src="doodles/photography.png" alt="Photography">
   <span>Photography</span>
 </a>

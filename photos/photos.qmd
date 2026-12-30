@@ -7,7 +7,7 @@ title: ""
 </div>
 
 <div class="private-section">
-  <a href="/photos/private/">
+  <a href="private/index.qmd">
     <span>Friends, Fam & Fun ❤️</span>
     <span>Private collection →</span>
   </a>

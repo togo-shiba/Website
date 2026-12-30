@@ -13,6 +13,6 @@ title: ""
   </div>
 </div>
 
-<link rel="stylesheet" href="/photos/private/private-photos.css">
+<link rel="stylesheet" href="private-photos.css">
 
-<script src="/photos/private/private-photos.js"></script>
+<script src="private-photos.js"></script>
