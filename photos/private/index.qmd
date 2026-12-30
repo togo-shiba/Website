@@ -1,0 +1,17 @@
+
+---
+title: "Fam/Friends/Fun"
+page-layout: full
+---
+
+<link rel="stylesheet" href="private-photos.css">
+
+<div id="private-photo-gallery">
+
+  <p id="private-gallery-status">Loading your photos...</p>
+
+  <div id="private-gallery-grid"></div>
+
+</div>
+
+<script src="private-photos.js" defer></script>
