@@ -7,7 +7,10 @@ title: ""
   <h1>Friends, Fam & Fun ❤️</h1>
   <p>A little collection of memories.</p>
 
-  <div id="private-photo-gallery"></div>
+  <div id="private-photo-gallery">
+    <p id="private-gallery-status">Loading photos...</p>
+    <div id="private-gallery-grid"></div>
+  </div>
 </div>
 
 <link rel="stylesheet" href="/photos/private/private-photos.css">
