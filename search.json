@@ -25,7 +25,7 @@
     "href": "photos/private/index.html",
     "title": "\nFriends, Fam & Fun ❤️\n",
     "section": "",
-    "text": "A little collection of memories."
+    "text": "A little collection of memories.\n\n\n&lt;p id=\"private-gallery-status\"&gt;Loading photos...&lt;/p&gt;\n&lt;div id=\"private-gallery-grid\"&gt;&lt;/div&gt;"
   },
   {
     "objectID": "yaps/resources/Doomsday.html",
