@@ -1,17 +1,15 @@
 
 ---
-title: "Fam/Friends/Fun"
-page-layout: full
+title: ""
 ---
 
-<link rel="stylesheet" href="private-photos.css">
+<div class="private-gallery">
+  <h1>Friends, Fam & Fun ❤️</h1>
+  <p>A little collection of memories.</p>
 
-<div id="private-photo-gallery">
-
-  <p id="private-gallery-status">Loading your photos...</p>
-
-  <div id="private-gallery-grid"></div>
-
+  <div id="private-photo-gallery"></div>
 </div>
 
-<script src="private-photos.js" defer></script>
+<link rel="stylesheet" href="/photos/private/private-photos.css">
+
+<script src="/photos/private/private-photos.js"></script>

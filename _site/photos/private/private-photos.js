@@ -1,6 +1,5 @@
 
-const API_URL =
-  "https://gavin-private-photos-api.dsadventures26.workers.dev";
+const API_URL = "https://private-api.gavin-lee.com";
 
 const gallery = document.getElementById("private-gallery-grid");
 const status = document.getElementById("private-gallery-status");
@@ -48,10 +47,7 @@ async function loadPrivatePhotos() {
       card.appendChild(img);
       gallery.appendChild(card);
 
-      // Set the key before observing the image.
       img.dataset.key = photo.key;
-
-      // Load the image only when it approaches the viewport.
       imageObserver.observe(img);
     });
 

@@ -23,9 +23,9 @@
   {
     "objectID": "photos/private/index.html",
     "href": "photos/private/index.html",
-    "title": "Fam/Friends/Fun",
+    "title": "\nFriends, Fam & Fun ❤️\n",
     "section": "",
-    "text": "Loading your photos…"
+    "text": "A little collection of memories."
   },
   {
     "objectID": "yaps/resources/Doomsday.html",
@@ -124,5 +124,12 @@
     "title": "Understanding P-Values",
     "section": "",
     "text": "This is for testing purposes to see how it does so far"
+  },
+  {
+    "objectID": "photos/photos.html",
+    "href": "photos/photos.html",
+    "title": "Life of a Gavin",
+    "section": "",
+    "text": "Friends, Fam & Fun ❤️ Private collection →"
   }
 ]

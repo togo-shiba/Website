@@ -3,6 +3,15 @@
 title: ""
 ---
 
+<div class="photos-header">
+</div>
+
+<div class="private-section">
+  <a href="/photos/private/">
+    <span>Friends, Fam & Fun ❤️</span>
+    <span>Private collection →</span>
+  </a>
+</div>
 
 <div id="photo-gallery"></div>
 
