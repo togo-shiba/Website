@@ -1,15 +1,14 @@
-
 ---
-title: ""
+title: "Your existing title"
+format:
+  html:
+    css: private-photos.css
 ---
 
 ```{=html}
-<link rel="stylesheet" href="private-photos.css?v=2">
-
 <div class="private-gallery">
 
   <h1>Friends, Fam & Fun ❤️</h1>
-  <p>A collection of memories.</p>
 
   <div id="private-photo-gallery">
     <p id="private-gallery-status">Loading your collection...</p>
