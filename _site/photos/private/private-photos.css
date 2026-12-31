@@ -27,103 +27,159 @@
   vertical-align: top;
 }
 
+/* =========================================
+   LOADING PLACEHOLDERS
+========================================= */
+
 .private-media-placeholder {
   width: 100%;
+  min-height: 180px;
   aspect-ratio: 4 / 3;
   background: linear-gradient(
-    110deg,
-    #eeeeee 8%,
-    #f7f7f7 18%,
-    #eeeeee 33%
+    90deg,
+    #e8e8e8 25%,
+    #f4f4f4 50%,
+    #e8e8e8 75%
   );
   background-size: 200% 100%;
-  animation: private-loading 1.4s ease-in-out infinite;
+  animation: photo-shimmer 1.5s infinite;
 }
 
-.private-photo-card .private-media {
+@keyframes photo-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* =========================================
+   PHOTOS AND VIDEOS
+========================================= */
+
+.private-photo,
+.private-video {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 8px;
 }
 
-.private-photo-card video.private-media {
+.private-photo {
+  cursor: zoom-in;
+  pointer-events: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.private-photo-loaded {
+  animation: photo-fade-in 0.4s ease;
+}
+
+.private-video {
   background: #111;
-  cursor: pointer;
 }
 
-.private-photo-card.media-error {
-  min-height: 100px;
-}
-
-.private-photo-card.media-error .private-media-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  box-sizing: border-box;
-  color: #777;
-  font-size: 0.85rem;
-  text-align: center;
-  animation: none;
-  background: #eeeeee;
-}
-
-@keyframes private-loading {
+@keyframes photo-fade-in {
+  from {
+    opacity: 0;
+  }
   to {
-    background-position-x: -200%;
+    opacity: 1;
   }
 }
 
 /* =========================================
-   FULL-SIZE VIEWER
+   LOADING AND ERROR STATES
 ========================================= */
 
-.private-media-viewer {
+.private-photo-card.media-loading {
+  background: #eeeeee;
+}
+
+.private-photo-card.media-error {
+  min-height: 100px;
+  background: #f3eaea;
+}
+
+.private-photo-card.media-error .private-media-placeholder {
+  animation: none;
+  background: #f3eaea;
+}
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.private-lightbox {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 99999;
-  display: none;
+  background: rgba(0, 0, 0, 0.94);
   align-items: center;
   justify-content: center;
-  padding: 55px 20px 20px;
+  padding: 50px;
   box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.94);
 }
 
-.private-media-viewer.active {
+.private-lightbox.active {
   display: flex;
 }
 
-.private-viewer-media {
+.private-lightbox-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.private-lightbox-content img,
+.private-lightbox-content video {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
-.private-media-viewer video {
-  width: 100%;
-  height: 100%;
-}
-
-.private-viewer-close {
+.private-lightbox button {
   position: absolute;
-  top: 12px;
-  right: 20px;
-  z-index: 2;
-  border: 0;
-  padding: 4px 10px;
+  background: none;
+  border: none;
   color: white;
-  background: transparent;
-  font-size: 38px;
-  line-height: 1;
   cursor: pointer;
+  font-size: 36px;
+  z-index: 2;
 }
 
-body.private-viewer-open {
+.private-lightbox-close {
+  top: 20px;
+  right: 30px;
+}
+
+.private-lightbox-prev {
+  left: 25px;
+}
+
+.private-lightbox-next {
+  right: 25px;
+}
+
+.private-lightbox-counter {
+  position: absolute;
+  bottom: 20px;
+  color: white;
+  font-size: 14px;
+}
+
+body.lightbox-open {
   overflow: hidden;
 }
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 600px) {
   #private-gallery-grid {
@@ -136,48 +192,31 @@ body.private-viewer-open {
     border-radius: 6px;
   }
 
-  .private-photo-card .private-media {
+  .private-photo,
+  .private-video {
     border-radius: 6px;
   }
-}
 
-
-/* Lazy-loading placeholders */
-
-.private-photo-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-.private-media-placeholder {
-  width: 100%;
-  min-height: 220px;
-  background: #eeeeee;
-  border-radius: 10px;
-}
-
-.media-loading .private-media-placeholder {
-  animation: private-loading 1.5s ease-in-out infinite alternate;
-}
-
-@keyframes private-loading {
-  from {
-    opacity: 0.55;
+  .private-lightbox {
+    padding: 15px;
   }
-  to {
-    opacity: 1;
+
+  .private-lightbox-prev {
+    left: 5px;
+  }
+
+  .private-lightbox-next {
+    right: 5px;
   }
 }
 
-.private-photo,
-.private-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
-.media-error .private-media-placeholder {
-  background: #f3eaea;
+@media (prefers-reduced-motion: reduce) {
+  .private-media-placeholder,
+  .private-photo-loaded {
+    animation: none;
+  }
 }

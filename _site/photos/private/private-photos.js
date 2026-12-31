@@ -227,9 +227,11 @@ async function loadPrivateGallery() {
       throw new Error("Could not retrieve your collection.");
     }
 
-    const files = data.files.filter(
-      (file) => file.key && !file.key.endsWith("/")
-    );
+        // Shuffle into a random order
+    for (let i = files.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [files[i], files[j]] = [files[j], files[i]];
+    }
 
     mediaItems = files.map((file) => ({
       key: file.key,
