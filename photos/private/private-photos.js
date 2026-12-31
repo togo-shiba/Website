@@ -256,10 +256,14 @@ async function loadPrivateGallery() {
       mediaObserver.observe(card);
     });
 
-  } catch (error) {
+} catch (error) {
   console.error("Private gallery error:", error);
 
   status.textContent = `Gallery error: ${error.message}`;
+
+  console.error("API URL:", API_URL);
+  console.error("Error name:", error.name);
+  console.error("Error message:", error.message);
 }
 
 }

@@ -257,11 +257,11 @@ async function loadPrivateGallery() {
     });
 
   } catch (error) {
-    console.error("Private gallery error:", error);
+  console.error("Private gallery error:", error);
 
-    status.textContent =
-      "Unable to load your collection. Please refresh or sign in again.";
-  }
+  status.textContent = `Gallery error: ${error.message}`;
+}
+
 }
 
 // =========================================
