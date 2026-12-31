@@ -1,4 +1,3 @@
-
 const API_URL = "https://private-api.gavin-lee.com";
 
 const gallery = document.getElementById("private-gallery-grid");
@@ -9,7 +8,10 @@ const VIDEO_EXTENSIONS = [".mp4", ".mov", ".webm", ".m4v"];
 let mediaItems = [];
 let currentIndex = 0;
 
-// Lightbox
+// =========================================
+// LIGHTBOX
+// =========================================
+
 const lightbox = document.createElement("div");
 lightbox.className = "private-lightbox";
 lightbox.innerHTML = `
@@ -19,6 +21,7 @@ lightbox.innerHTML = `
   <button class="private-lightbox-next" aria-label="Next">&#10095;</button>
   <div class="private-lightbox-counter"></div>
 `;
+
 document.body.appendChild(lightbox);
 
 const lightboxContent = lightbox.querySelector(".private-lightbox-content");
@@ -35,6 +38,10 @@ function getMediaURL(key) {
   return url.toString();
 }
 
+// =========================================
+// SHOW MEDIA IN LIGHTBOX
+// =========================================
+
 function showMedia(index) {
   if (!mediaItems.length) return;
 
@@ -44,21 +51,23 @@ function showMedia(index) {
 
   lightboxContent.replaceChildren();
 
-  const url = getMediaURL(item.key);
-
   if (item.type === "video") {
     const video = document.createElement("video");
-    video.src = url;
+    video.src = getMediaURL(item.key);
     video.controls = true;
     video.autoplay = true;
     video.playsInline = true;
     video.crossOrigin = "use-credentials";
+
     lightboxContent.appendChild(video);
-  } else {
+  } else if (item.url) {
     const image = document.createElement("img");
     image.src = item.url;
     image.alt = "";
+
     lightboxContent.appendChild(image);
+  } else {
+    return;
   }
 
   counter.textContent = `${currentIndex + 1} / ${mediaItems.length}`;
@@ -93,7 +102,10 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") showMedia(currentIndex + 1);
 });
 
-// Lazy loading
+// =========================================
+// LAZY LOADING
+// =========================================
+
 const mediaObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -105,6 +117,10 @@ const mediaObserver = new IntersectionObserver(
   },
   { rootMargin: "500px" }
 );
+
+// =========================================
+// LOAD INDIVIDUAL MEDIA
+// =========================================
 
 async function loadMedia(card) {
   const key = card.dataset.key;
@@ -149,19 +165,22 @@ async function loadMedia(card) {
     const objectURL = URL.createObjectURL(blob);
 
     const image = document.createElement("img");
+
     image.className = "private-photo";
     image.alt = "";
     image.decoding = "async";
-    image.src = objectURL;
 
     image.addEventListener("load", () => {
       card.classList.remove("media-loading");
+      image.classList.add("private-photo-loaded");
     });
 
     image.addEventListener("error", () => {
       card.classList.remove("media-loading");
       card.classList.add("media-error");
     });
+
+    image.src = objectURL;
 
     // Clicking an image opens the lightbox.
     image.addEventListener("click", () => {
@@ -184,6 +203,10 @@ async function loadMedia(card) {
     card.classList.add("media-error");
   }
 }
+
+// =========================================
+// LOAD PRIVATE GALLERY
+// =========================================
 
 async function loadPrivateGallery() {
   try {
@@ -230,6 +253,7 @@ async function loadPrivateGallery() {
       card.dataset.key = file.key;
       card.dataset.type = isVideo(file.key) ? "video" : "image";
 
+      // Loading placeholder
       const placeholder = document.createElement("div");
       placeholder.className = "private-media-placeholder";
       placeholder.setAttribute("aria-hidden", "true");

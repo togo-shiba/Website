@@ -6,12 +6,94 @@ const status = document.getElementById("private-gallery-status");
 
 const VIDEO_EXTENSIONS = [".mp4", ".mov", ".webm", ".m4v"];
 
+let mediaItems = [];
+let currentIndex = 0;
+
+// Lightbox
+const lightbox = document.createElement("div");
+lightbox.className = "private-lightbox";
+lightbox.innerHTML = `
+  <button class="private-lightbox-close" aria-label="Close">&times;</button>
+  <button class="private-lightbox-prev" aria-label="Previous">&#10094;</button>
+  <div class="private-lightbox-content"></div>
+  <button class="private-lightbox-next" aria-label="Next">&#10095;</button>
+  <div class="private-lightbox-counter"></div>
+`;
+document.body.appendChild(lightbox);
+
+const lightboxContent = lightbox.querySelector(".private-lightbox-content");
+const counter = lightbox.querySelector(".private-lightbox-counter");
+
 function isVideo(key) {
   const lowerKey = key.toLowerCase();
   return VIDEO_EXTENSIONS.some((ext) => lowerKey.endsWith(ext));
 }
 
-// Observe media cards and load them only when they're near the viewport.
+function getMediaURL(key) {
+  const url = new URL(`${API_URL}/photo`);
+  url.searchParams.set("key", key);
+  return url.toString();
+}
+
+function showMedia(index) {
+  if (!mediaItems.length) return;
+
+  currentIndex = (index + mediaItems.length) % mediaItems.length;
+
+  const item = mediaItems[currentIndex];
+
+  lightboxContent.replaceChildren();
+
+  const url = getMediaURL(item.key);
+
+  if (item.type === "video") {
+    const video = document.createElement("video");
+    video.src = url;
+    video.controls = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.crossOrigin = "use-credentials";
+    lightboxContent.appendChild(video);
+  } else {
+    const image = document.createElement("img");
+    image.src = item.url;
+    image.alt = "";
+    lightboxContent.appendChild(image);
+  }
+
+  counter.textContent = `${currentIndex + 1} / ${mediaItems.length}`;
+  lightbox.classList.add("active");
+  document.body.classList.add("lightbox-open");
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+  lightboxContent.replaceChildren();
+  document.body.classList.remove("lightbox-open");
+}
+
+lightbox.querySelector(".private-lightbox-close")
+  .addEventListener("click", closeLightbox);
+
+lightbox.querySelector(".private-lightbox-prev")
+  .addEventListener("click", () => showMedia(currentIndex - 1));
+
+lightbox.querySelector(".private-lightbox-next")
+  .addEventListener("click", () => showMedia(currentIndex + 1));
+
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("active")) return;
+
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") showMedia(currentIndex - 1);
+  if (event.key === "ArrowRight") showMedia(currentIndex + 1);
+});
+
+// Lazy loading
 const mediaObserver = new IntersectionObserver(
   (entries, observer) => {
     entries.forEach((entry) => {
@@ -21,17 +103,13 @@ const mediaObserver = new IntersectionObserver(
       loadMedia(entry.target);
     });
   },
-  {
-    rootMargin: "500px",
-  }
+  { rootMargin: "500px" }
 );
 
 async function loadMedia(card) {
   const key = card.dataset.key;
   const videoFile = card.dataset.type === "video";
-
-  const mediaURL = new URL(`${API_URL}/photo`);
-  mediaURL.searchParams.set("key", key);
+  const mediaURL = getMediaURL(key);
 
   try {
     if (videoFile) {
@@ -42,7 +120,7 @@ async function loadMedia(card) {
       video.playsInline = true;
       video.preload = "metadata";
       video.crossOrigin = "use-credentials";
-      video.src = mediaURL.toString();
+      video.src = mediaURL;
 
       video.addEventListener("loadedmetadata", () => {
         card.classList.remove("media-loading");
@@ -54,6 +132,7 @@ async function loadMedia(card) {
       });
 
       card.replaceChildren(video);
+
       return;
     }
 
@@ -67,13 +146,13 @@ async function loadMedia(card) {
     }
 
     const blob = await response.blob();
-    const image = document.createElement("img");
+    const objectURL = URL.createObjectURL(blob);
 
+    const image = document.createElement("img");
     image.className = "private-photo";
     image.alt = "";
     image.decoding = "async";
-
-    image.src = URL.createObjectURL(blob);
+    image.src = objectURL;
 
     image.addEventListener("load", () => {
       card.classList.remove("media-loading");
@@ -83,6 +162,18 @@ async function loadMedia(card) {
       card.classList.remove("media-loading");
       card.classList.add("media-error");
     });
+
+    // Clicking an image opens the lightbox.
+    image.addEventListener("click", () => {
+      const index = mediaItems.findIndex(
+        (item) => item.key === key
+      );
+
+      if (index !== -1) showMedia(index);
+    });
+
+    const item = mediaItems.find((item) => item.key === key);
+    if (item) item.url = objectURL;
 
     card.replaceChildren(image);
 
@@ -117,6 +208,12 @@ async function loadPrivateGallery() {
       (file) => file.key && !file.key.endsWith("/")
     );
 
+    mediaItems = files.map((file) => ({
+      key: file.key,
+      type: isVideo(file.key) ? "video" : "image",
+      url: null
+    }));
+
     gallery.innerHTML = "";
 
     if (files.length === 0) {
@@ -133,7 +230,6 @@ async function loadPrivateGallery() {
       card.dataset.key = file.key;
       card.dataset.type = isVideo(file.key) ? "video" : "image";
 
-      // Empty placeholder: no filenames are displayed.
       const placeholder = document.createElement("div");
       placeholder.className = "private-media-placeholder";
       placeholder.setAttribute("aria-hidden", "true");

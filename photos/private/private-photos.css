@@ -265,3 +265,61 @@ body.lightbox-open {
     right: 5px;
   }
 }
+
+
+/* =========================================
+   PRIVATE PHOTO LOADING PLACEHOLDERS
+========================================= */
+
+.private-photo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.private-media-placeholder {
+  width: 100%;
+  min-height: 180px;
+
+  background: linear-gradient(
+    90deg,
+    #e8e8e8 25%,
+    #f4f4f4 50%,
+    #e8e8e8 75%
+  );
+
+  background-size: 200% 100%;
+  animation: photo-shimmer 1.5s infinite;
+}
+
+.private-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.private-photo-loaded {
+  animation: photo-fade-in 0.4s ease;
+}
+
+@keyframes photo-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes photo-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .private-media-placeholder,
+  .private-photo-loaded {
+    animation: none;
+  }
+}
