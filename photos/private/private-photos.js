@@ -1,3 +1,4 @@
+
 const API_URL = "https://private-api.gavin-lee.com";
 
 const gallery = document.getElementById("private-gallery-grid");
@@ -14,6 +15,7 @@ let currentIndex = 0;
 
 const lightbox = document.createElement("div");
 lightbox.className = "private-lightbox";
+
 lightbox.innerHTML = `
   <button class="private-lightbox-close" aria-label="Close">&times;</button>
   <button class="private-lightbox-prev" aria-label="Previous">&#10094;</button>
@@ -60,17 +62,20 @@ function showMedia(index) {
     video.crossOrigin = "use-credentials";
 
     lightboxContent.appendChild(video);
+
   } else if (item.url) {
     const image = document.createElement("img");
     image.src = item.url;
     image.alt = "";
 
     lightboxContent.appendChild(image);
+
   } else {
     return;
   }
 
   counter.textContent = `${currentIndex + 1} / ${mediaItems.length}`;
+
   lightbox.classList.add("active");
   document.body.classList.add("lightbox-open");
 }
@@ -148,7 +153,6 @@ async function loadMedia(card) {
       });
 
       card.replaceChildren(video);
-
       return;
     }
 
@@ -227,12 +231,19 @@ async function loadPrivateGallery() {
       throw new Error("Could not retrieve your collection.");
     }
 
-        // Shuffle into a random order
+    // Get files from API response.
+    const files = data.files || [];
+
+    // =========================================
+    // SHUFFLE PHOTOS AND VIDEOS RANDOMLY
+    // =========================================
+
     for (let i = files.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [files[i], files[j]] = [files[j], files[i]];
     }
 
+    // Store shuffled media order for lightbox navigation.
     mediaItems = files.map((file) => ({
       key: file.key,
       type: isVideo(file.key) ? "video" : "image",
@@ -248,6 +259,7 @@ async function loadPrivateGallery() {
 
     status.textContent = `${files.length} memories`;
 
+    // Display photos and videos in shuffled order.
     files.forEach((file) => {
       const card = document.createElement("div");
 
@@ -255,7 +267,7 @@ async function loadPrivateGallery() {
       card.dataset.key = file.key;
       card.dataset.type = isVideo(file.key) ? "video" : "image";
 
-      // Loading placeholder
+      // Loading placeholder.
       const placeholder = document.createElement("div");
       placeholder.className = "private-media-placeholder";
       placeholder.setAttribute("aria-hidden", "true");
