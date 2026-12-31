@@ -23,7 +23,6 @@ async function loadPrivatePhotos() {
       throw new Error("Could not retrieve your photos.");
     }
 
-    // Ignore R2 folder placeholders.
     const photos = data.files.filter(
       (file) => file.key && !file.key.endsWith("/")
     );
@@ -44,6 +43,13 @@ async function loadPrivatePhotos() {
       img.className = "private-photo";
       img.loading = "lazy";
 
+      // Open enlarged photo when clicked
+      img.addEventListener("click", () => {
+        if (img.src && img.dataset.loaded === "true") {
+          openPrivateLightbox(img.src, img.alt);
+        }
+      });
+
       card.appendChild(img);
       gallery.appendChild(card);
 
@@ -57,6 +63,10 @@ async function loadPrivatePhotos() {
       "Unable to load your photos. Please refresh or sign in again.";
   }
 }
+
+// =========================================
+// LAZY IMAGE LOADING
+// =========================================
 
 const imageObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(async (entry) => {
@@ -79,7 +89,10 @@ const imageObserver = new IntersectionObserver((entries, observer) => {
       }
 
       const imageBlob = await response.blob();
-      img.src = URL.createObjectURL(imageBlob);
+      const objectURL = URL.createObjectURL(imageBlob);
+
+      img.src = objectURL;
+      img.dataset.loaded = "true";
 
     } catch (error) {
       console.error("Could not load image:", error);
@@ -90,5 +103,68 @@ const imageObserver = new IntersectionObserver((entries, observer) => {
 }, {
   rootMargin: "300px",
 });
+
+// =========================================
+// PRIVATE PHOTO LIGHTBOX
+// =========================================
+
+function openPrivateLightbox(imageUrl, altText) {
+  let lightbox = document.getElementById("private-photo-lightbox");
+
+  if (!lightbox) {
+    lightbox = document.createElement("div");
+
+    lightbox.id = "private-photo-lightbox";
+    lightbox.className = "private-photo-lightbox";
+
+    lightbox.innerHTML = `
+      <button
+        class="private-lightbox-close"
+        aria-label="Close enlarged photo"
+      >&times;</button>
+      <img class="private-lightbox-image" alt="">
+    `;
+
+    document.body.appendChild(lightbox);
+
+    // Close when clicking background or close button
+    lightbox.addEventListener("click", (event) => {
+      if (
+        event.target === lightbox ||
+        event.target.classList.contains("private-lightbox-close")
+      ) {
+        closePrivateLightbox();
+      }
+    });
+
+    // Close with Escape
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closePrivateLightbox();
+      }
+    });
+  }
+
+  const image = lightbox.querySelector(".private-lightbox-image");
+
+  image.src = imageUrl;
+  image.alt = altText;
+
+  lightbox.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closePrivateLightbox() {
+  const lightbox = document.getElementById("private-photo-lightbox");
+
+  if (lightbox) {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+}
+
+// =========================================
+// INITIALIZE
+// =========================================
 
 loadPrivatePhotos();
