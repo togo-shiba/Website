@@ -133,7 +133,6 @@ function loadMedia(card) {
   const videoFile = card.dataset.type === "video";
   const mediaURL = getMediaURL(key);
 
-  // VIDEO LOADING
   if (videoFile) {
     const video = document.createElement("video");
 
@@ -149,6 +148,7 @@ function loadMedia(card) {
     });
 
     video.addEventListener("error", () => {
+      console.error("Video failed to load:", key);
       card.classList.remove("media-loading");
       card.classList.add("media-error");
     });
@@ -157,7 +157,6 @@ function loadMedia(card) {
     return;
   }
 
-  // IMAGE LOADING (NO BLOBS)
   const image = new Image();
 
   image.className = "private-photo";
@@ -172,6 +171,7 @@ function loadMedia(card) {
   };
 
   image.onerror = () => {
+    console.error("Image failed to load:", key);
     card.classList.remove("media-loading");
     card.classList.add("media-error");
   };
@@ -200,16 +200,28 @@ async function loadPrivateGallery() {
   try {
     status.textContent = "Loading your collection...";
 
+    console.log("Starting private gallery request...");
+    console.log("API URL:", API_URL);
+    console.log("Website origin:", window.location.origin);
+
     const response = await fetch(`${API_URL}/photos`, {
       method: "GET",
-      credentials: "include"
+      credentials: "include",
+      cache: "no-store"
     });
+
+    console.log("Gallery response status:", response.status);
+    console.log("Gallery response type:", response.type);
+    console.log("Gallery response URL:", response.url);
 
     if (!response.ok) {
       throw new Error(`Gallery request failed (${response.status})`);
     }
 
     const data = await response.json();
+
+    console.log("Gallery API success:", data.success);
+    console.log("Number of files:", data.files?.length);
 
     if (!data.success) {
       throw new Error("Could not retrieve your collection.");
@@ -218,6 +230,7 @@ async function loadPrivateGallery() {
     const files = data.files || [];
 
     // SHUFFLE FILES
+
     for (let i = files.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [files[i], files[j]] = [files[j], files[i]];
@@ -238,6 +251,7 @@ async function loadPrivateGallery() {
     status.textContent = `${files.length} memories`;
 
     // CREATE PLACEHOLDERS
+
     files.forEach(file => {
       const card = document.createElement("div");
 
@@ -256,16 +270,15 @@ async function loadPrivateGallery() {
       mediaObserver.observe(card);
     });
 
-} catch (error) {
-  console.error("Private gallery error:", error);
+    console.log("Private gallery initialized successfully.");
 
-  status.textContent = `Gallery error: ${error.message}`;
+  } catch (error) {
+    console.error("Private gallery error:", error);
+    console.error("Error name:", error.name);
+    console.error("Error message:", error.message);
 
-  console.error("API URL:", API_URL);
-  console.error("Error name:", error.name);
-  console.error("Error message:", error.message);
-}
-
+    status.textContent = `Gallery error: ${error.message}`;
+  }
 }
 
 // =========================================
