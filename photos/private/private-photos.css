@@ -181,3 +181,87 @@ body.private-viewer-open {
 .media-error .private-media-placeholder {
   background: #f3eaea;
 }
+
+
+/* Clickable photos */
+.private-photo {
+  cursor: zoom-in;
+}
+
+/* Lightbox */
+.private-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.94);
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+
+.private-lightbox.active {
+  display: flex;
+}
+
+.private-lightbox-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.private-lightbox-content img,
+.private-lightbox-content video {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.private-lightbox button {
+  position: absolute;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 36px;
+}
+
+.private-lightbox-close {
+  top: 20px;
+  right: 30px;
+}
+
+.private-lightbox-prev {
+  left: 25px;
+}
+
+.private-lightbox-next {
+  right: 25px;
+}
+
+.private-lightbox-counter {
+  position: absolute;
+  bottom: 20px;
+  color: white;
+  font-size: 14px;
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .private-lightbox {
+    padding: 15px;
+  }
+
+  .private-lightbox-prev {
+    left: 5px;
+  }
+
+  .private-lightbox-next {
+    right: 5px;
+  }
+}
