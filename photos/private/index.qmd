@@ -1,5 +1,5 @@
 ---
-title: "Your existing title"
+title: "Friends, Fam & Fun ❤️"
 format:
   html:
     css: private-photos.css
@@ -7,8 +7,6 @@ format:
 
 ```{=html}
 <div class="private-gallery">
-
-  <h1>Friends, Fam & Fun ❤️</h1>
 
   <div id="private-photo-gallery">
     <p id="private-gallery-status">Loading your collection...</p>
